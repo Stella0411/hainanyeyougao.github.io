@@ -1,0 +1,4723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>海南椰油护肤 · 海岛纯净滋养</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f3f1ec;
+            color: #e9efec;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(220,235,228,0.85);
+            backdrop-filter: blur(12px);
+            padding: 16px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(26, 46, 42, 0.06);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #10241e;
+        }
+
+        .logo span {
+            color: #1F5e48;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(26, 46, 42, 0.6);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1F5e48;
+        }
+
+        .nav-links .cart-icon {
+            font-size: 18px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links .cart-icon .badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #1F5e48;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== 轮播通用样式 ===== */
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            aspect-ratio: 16 / 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e6efea;
+            font-size: 14px;
+            color: rgba(26, 46, 42, 0.4);
+            font-weight: 500;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .carousel-slide .slide-label {
+            position: absolute;
+            bottom: 16px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .carousel-slide:nth-child(1) {
+            background: #b8cdc0;
+        }
+        .carousel-slide:nth-child(2) {
+            background: #c9dbd0;
+        }
+        .carousel-slide:nth-child(3) {
+            background: #d5e3db;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            color: #10241e;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .carousel-btn:hover {
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .carousel-dots .dot.active {
+            background: #1F5e48;
+            transform: scale(1.2);
+        }
+
+        /* ===== Hero 主视觉 ===== */
+        .hero {
+            padding-top: 72px;
+            width: 100%;
+        }
+
+        .hero .carousel-slide {
+    height: 280px;   /* 固定高度，你可以调整这个值 */
+    min-height: unset;
+    aspect-ratio: unset;
+}
+
+        .hero-text-under {
+            text-align: center;
+            padding: 32px 24px 48px;
+            background: #f9f7f2;
+        }
+
+        .hero-text-under h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: #10241e;
+            margin-bottom: 4px;
+        }
+
+        .hero-text-under h1 .highlight {
+            color: #1F5e48;
+        }
+
+        .hero-text-under p {
+            font-size: 17px;
+            color: rgba(26, 46, 42, 0.5);
+            margin-bottom: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #1F5e48;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 36px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(31,94,72, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #184c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(45, 125, 70, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #10241e;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 36px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(26, 46, 42, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: #1F5e48;
+            color: #1F5e48;
+        }
+
+        /* ===== 通用标题 ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 48px 24px 40px;
+            background: linear-gradient(135deg, rgba(45, 125, 70, 0.08) 0%, rgba(26, 46, 42, 0.02) 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #10241e;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title p {
+            font-size: 15px;
+            color: rgba(26, 46, 42, 0.5);
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== 产品分类导航 ===== */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 32px;
+        }
+
+        .category-nav .cat-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(26, 46, 42, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        .category-nav .cat-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #1F5e48;
+            transition: width 0.3s;
+        }
+
+        .category-nav .cat-btn:hover {
+            color: #10241e;
+        }
+
+        .category-nav .cat-btn.active {
+            color: #1F5e48;
+            font-weight: 600;
+        }
+
+        .category-nav .cat-btn.active::after {
+            width: 60%;
+        }
+
+        /* ===== 产品系列 ===== */
+        .products {
+            padding: 40px 0 60px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .product-grid .product-card.hidden {
+            display: none;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 16px 18px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+            border: 1px solid rgba(26, 46, 42, 0.04);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #eef3f0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: rgba(26, 46, 42, 0.3);
+            font-weight: 400;
+            margin-bottom: 12px;
+            border: 1.5px dashed rgba(26, 46, 42, 0.08);
+        }
+
+        .product-card .tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            color: #1F5e48;
+            background: rgba(45, 125, 70, 0.08);
+            padding: 1px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #10241e;
+            margin-bottom: 2px;
+        }
+
+        .product-card .price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1F5e48;
+        }
+
+        .product-card .btn-add {
+            margin-top: 10px;
+            background: rgba(45, 125, 70, 0.08);
+            border: none;
+            color: #1F5e48;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 6px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card .btn-add:hover {
+            background: #1F5e48;
+            color: #fff;
+        }
+
+        .product-card .btn-detail {
+            margin-top: 6px;
+            background: transparent;
+            border: none;
+            color: rgba(26, 46, 42, 0.3);
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .product-card .btn-detail:hover {
+            color: #1F5e48;
+        }
+
+        .no-product-msg {
+            text-align: center;
+            padding: 40px 0;
+            color: rgba(26, 46, 42, 0.3);
+            font-size: 15px;
+            display: none;
+            grid-column: 1 / -1;
+        }
+
+        .no-product-msg.show {
+            display: block;
+        }
+/* ===== 肤质测试版块 ===== */
+.skin-test {
+    padding: 60px 0;
+    background: rgba(31,94,72,0.05);
+    scroll-margin-top: 80px;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.skin-test-content {
+    max-width: 1000px;
+    background: #fbfafa;
+    margin: 0 auto;
+    border-radius: 24px;
+            border-radius: 16px;
+            padding: 20px 16px 18px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+            border: 1px solid rgba(26, 46, 42, 0.04);
+            cursor: pointer;
+}
+
+.skin-test-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 32px;
+}
+
+.question-block h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #10241e;
+    margin-bottom: 10px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.option-btn {
+    padding: 8px 20px;
+    border: 1.5px solid rgba(26, 46, 42, 0.1);
+    border-radius: 24px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(26, 46, 42, 0.6);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Inter', sans-serif;
+}
+
+.option-btn:hover {
+    border-color: #1F5e48;
+    color: #1F5e48;
+}
+
+.option-btn.active {
+    background: #1F5e48;
+    color: #fff;
+    border-color: #1F5e48;
+    box-shadow: 0 4px 12px rgba(45, 125, 70, 0.2);
+}
+
+.skin-test-action {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.skin-test-results .results-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #10241e;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.recommend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+/* 复用产品卡片样式，可稍微调整 */
+.recommend-grid .product-card {
+    padding: 14px 10px;
+}
+.recommend-grid .product-image-placeholder {
+    aspect-ratio: 1/1;
+}
+        /* ===== 海岛原料板块 ===== */
+        .ingredients {
+            padding: 60px 0 60px;
+            background: rgba(13, 115, 49, 0.04);
+        }
+
+        .ingredient-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .ingredient-text h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #10241e;
+            margin-bottom: 10px;
+        }
+
+        .ingredient-text .sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F5e48;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .ingredient-text p {
+            font-size: 15px;
+            color: rgba(26, 46, 42, 0.6);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .ingredients .carousel-slide {
+            aspect-ratio: unset;
+            height: 360px;
+            min-height: unset;
+            background: #e6efea;
+        }
+        .ingredients .carousel-slide:nth-child(1) {
+            background: #d3e1d9;
+        }
+        .ingredients .carousel-slide:nth-child(2) {
+            background: #d0ded6;
+        }
+        .ingredients .carousel-slide:nth-child(3) {
+            background: #dce8e0;
+        }
+        .ingredients .carousel-slide .slide-label {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        /* ===== 品牌核心数据 ===== */
+        .brand-data {
+            background: #fff;
+            padding: 60px 0;
+            border-top: 1px solid rgba(26, 46, 42, 0.04);
+            border-bottom: 1px solid rgba(26, 46, 42, 0.04);
+            scroll-margin-top: 80px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .data-item .number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1F5e48;
+            transition: all 0.3s;
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        .data-item .number.pulse {
+            animation: numberPulse 0.4s ease;
+        }
+
+        @keyframes numberPulse {
+            0% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.15);
+                color: #1a5a30;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .data-item .number .suffix {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .data-item .label {
+            font-size: 13px;
+            color: rgba(26, 46, 42, 0.5);
+            margin-top: 4px;
+        }
+/* ===== 品牌故事上方横贯图片 ===== */
+.hero-image-banner {
+    width: 100%;
+    padding: 0;
+    background: #f9f7f2;
+}
+
+.banner-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.banner-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    background: rgba(26, 46, 42, 0.35);
+}
+
+.banner-overlay h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    margin-bottom: 4px;
+    letter-spacing: 2px;
+}
+
+.banner-overlay p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.1);
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+.banner-text h2 {
+    font-size: 32px;      /* 原来是 42px */
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+    margin-bottom: 4px;   /* 间距也稍微缩小 */
+    letter-spacing: 3px;  /* 原来 4px */
+}
+
+.banner-text p {
+    font-size: 15px;      /* 原来是 18px */
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.15);
+    font-weight: 400;
+    letter-spacing: 2px;  /* 原来 3px */
+}
+/* 响应式 */
+@media (max-width: 768px) {
+    .banner-image-wrapper {
+        height: 200px;
+    }
+    .banner-overlay h2 {
+        font-size: 28px;
+    }
+    .banner-overlay p {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+    .banner-text h2 {
+    font-size: 22px;      /* 原来是 28px */
+    letter-spacing: 1px;
+}
+.banner-text p {
+    font-size: 12px;      /* 原来是 14px */
+    letter-spacing: 0.5px;
+}
+}
+
+@media (max-width: 480px) {
+    .banner-image-wrapper {
+        height: 160px;
+    }
+    .banner-overlay h2 {
+        font-size: 22px;
+    }
+    .banner-overlay p {
+        font-size: 12px;
+    }
+    .banner-text h2 {
+    font-size: 18px;      /* 原来是 22px */
+}
+.banner-text p {
+    font-size: 11px;      /* 原来是 12px */
+}
+}
+        /* ===== 品牌故事 ===== */
+        .brand-story {
+            padding: 70px 0 60px;
+            background: #f9f7f2;
+            scroll-margin-top: 80px;
+        }
+
+        .story-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .story-image-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #dde8e2;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: rgba(26, 46, 42, 0.4);
+            border: 2px dashed rgba(26, 46, 42, 0.1);
+        }
+
+        .story-text h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #10241e;
+            margin-bottom: 12px;
+        }
+
+        .story-text p {
+            font-size: 15px;
+            color: rgba(26, 46, 42, 0.6);
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+        /* ===== 宣传视频区 ===== */
+.video-section {
+    padding: 60px 0 50px;
+    background: rgba(34, 191, 159, 0.04);
+    scroll-margin-top: 80px;
+}
+
+.video-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(26, 46, 42, 0.04);
+}
+
+.video-wrapper video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #e6efea;
+}
+
+.video-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: rgba(26, 46, 42, 0.4);
+    background: #faf8f5;
+    border-top: 1px solid rgba(26, 46, 42, 0.04);
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.video-caption span:first-child {
+    font-weight: 500;
+    color: #1F5e48;
+}
+
+/* ===== 评论区 ===== */
+.review-section {
+    padding: 60px 0 70px;
+    background: #fff;
+    scroll-margin-top: 80px;
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.review-item {
+    background: #f9f7f2;
+    border-radius: 16px;
+    padding: 18px 22px;
+    border-left: 4px solid #1F5e48;
+    transition: all 0.3s;
+}
+
+.review-item:hover {
+    background: #f3f7f4;
+}
+
+.review-item .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.review-item .review-name {
+    font-weight: 600;
+    color: #10241e;
+    font-size: 15px;
+}
+
+.review-item .review-stars {
+    color: #c99a5b;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.review-item .review-date {
+    font-size: 12px;
+    color: rgba(26, 46, 42, 0.3);
+}
+
+.review-item .review-content {
+    font-size: 14px;
+    color: rgba(26, 46, 42, 0.7);
+    line-height: 1.6;
+    margin-top: 4px;
+}
+
+.review-form {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #f9f7f2;
+    padding: 28px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(26, 46, 42, 0.04);
+}
+
+.review-form h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #10241e;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.review-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.review-form .form-group {
+    margin-bottom: 14px;
+}
+
+.review-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(26, 46, 42, 0.5);
+    margin-bottom: 4px;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid rgba(26, 46, 42, 0.08);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: #fff;
+    transition: border-color 0.3s;
+    color: #10241e;
+}
+
+.review-form input:focus,
+.review-form select:focus,
+.review-form textarea:focus {
+    outline: none;
+    border-color: #1F5e48;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form .btn-primary {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .review-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .review-form {
+        padding: 20px 16px;
+    }
+    .video-caption {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 12px;
+    }
+    .review-item {
+        padding: 14px 16px;
+    }
+}
+        /* ===== 产品详情弹窗 ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px 36px 28px;
+            position: relative;
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: rgba(26, 46, 42, 0.2);
+            cursor: pointer;
+            transition: color 0.3s;
+            line-height: 1;
+            padding: 4px 8px;
+        }
+
+        .modal-close:hover {
+            color: #10241e;
+        }
+
+        .modal-product-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            max-height: 280px;
+            background: #eef3f0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: rgba(26, 46, 42, 0.3);
+            border: 1.5px dashed rgba(26, 46, 42, 0.08);
+            margin-bottom: 16px;
+        }
+
+        .modal-product-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10241e;
+            margin-bottom: 2px;
+        }
+
+        .modal-product-sub {
+            font-size: 14px;
+            color: rgba(26, 46, 42, 0.4);
+            margin-bottom: 4px;
+        }
+
+        .modal-product-price {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1F5e48;
+            margin-bottom: 14px;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .modal-tags .tag-item {
+            background: rgba(45, 125, 70, 0.06);
+            color: #1F5e48;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(45, 125, 70, 0.08);
+        }
+
+        .modal-tags .tag-item.dark {
+            background: #10241e;
+            color: #fff;
+            border-color: #10241e;
+        }
+
+        .modal-spec {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-spec .spec-item {
+            background: #f5f5f0;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(26, 46, 42, 0.7);
+        }
+
+        .modal-btn-buy {
+            display: inline-block;
+            background: #1F5e48;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 12px 44px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(45, 125, 70, 0.2);
+        }
+
+        .modal-btn-buy:hover {
+            background: #184c3c;
+            transform: translateY(-2px);
+        }
+
+        .modal-detail-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #10241e;
+            margin: 16px 0 6px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(26, 46, 42, 0.04);
+        }
+
+        .modal-detail-text {
+            font-size: 14px;
+            color: rgba(26, 46, 42, 0.55);
+            line-height: 1.7;
+            margin-bottom: 4px;
+        }
+
+        .modal-ingredient-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .modal-ingredient-tags .ing-tag {
+            background: #f3f7f4;
+            color: rgba(26, 46, 42, 0.5);
+            font-size: 11px;
+            padding: 2px 14px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        /* ===== 购物车侧栏 ===== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 40px rgba(0, 0, 0, 0.06);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 28px 24px;
+            overflow-y: auto;
+        }
+
+        .cart-overlay.open {
+            right: 0;
+        }
+
+        .cart-overlay .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .cart-overlay .cart-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .cart-overlay .cart-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: rgba(26, 46, 42, 0.3);
+            background: none;
+            border: none;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(26, 46, 42, 0.04);
+        }
+
+        .cart-item .thumb-placeholder {
+            width: 56px;
+            height: 56px;
+            background: #eef3f0;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: rgba(26, 46, 42, 0.2);
+        }
+
+        .cart-item .info {
+            flex: 1;
+        }
+        .cart-item .info h5 {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .cart-item .info .price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1F5e48;
+        }
+        .cart-item .qty {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-top: 2px;
+        }
+        .cart-item .qty button {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(26, 46, 42, 0.1);
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px solid rgba(26, 46, 42, 0.06);
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .cart-total .amount {
+            color: #1F5e48;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            margin-top: 16px;
+            background: #1F5e48;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: #184c3c;
+        }
+        /* 购物车操作按钮组 */
+.cart-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cart-actions .btn-checkout {
+    flex: 2;
+    margin-top: 0;
+}
+
+.cart-actions .btn-clear {
+    flex: 1;
+    background: transparent;
+    color: rgba(26, 46, 42, 0.4);
+    border: 1.5px solid rgba(26, 46, 42, 0.08);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+.cart-actions .btn-clear:hover {
+    background: rgba(200, 70, 70, 0.06);
+    border-color: rgba(200, 70, 70, 0.2);
+    color: #c84646;
+}
+
+/* 响应式适配 */
+@media (max-width: 480px) {
+    .cart-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .cart-actions .btn-checkout {
+        flex: auto;
+    }
+    .cart-actions .btn-clear {
+        flex: auto;
+    }
+}
+        .cart-overlay-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .cart-overlay-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: #10241e;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 40px 0 28px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer .brand {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .footer .brand span {
+            color: #8fb8a8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            list-style: none;
+            margin: 12px 0 16px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #10241e;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 3001;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+/* ===== AI 客服悬浮按钮与聊天窗口 ===== */
+.chat-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1F5e48;
+    color: #fff;
+    font-size: 28px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(45, 125, 70, 0.3);
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.chat-fab:hover {
+    background: #184c3c;
+    transform: scale(1.05);
+}
+
+.chat-fab-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff5252;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 聊天窗口 */
+.chat-window {
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    width: 340px;
+    max-height: calc(100vh - 180px);
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chat-window.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1F5e48;
+    color: #fff;
+    padding: 16px 20px;
+    flex-shrink: 0;
+}
+
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-avatar {
+    font-size: 28px;
+}
+
+.chat-title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.chat-subtitle {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* 快捷问题区 */
+.chat-quick-questions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f9f7f2;
+    border-bottom: 1px solid rgba(26, 46, 42, 0.06);
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.quick-q-btn {
+    background: #fff;
+    border: 1px solid rgba(26, 46, 42, 0.1);
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #10241e;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+}
+
+.quick-q-btn:hover {
+    background: #1F5e48;
+    color: #fff;
+    border-color: #1F5e48;
+}
+
+/* 消息列表 */
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #faf8f5;
+    min-height: 200px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-message.bot {
+    align-self: flex-start;
+    background: #fff;
+    color: #10241e;
+    border: 1px solid rgba(26, 46, 42, 0.06);
+    border-bottom-left-radius: 4px;
+}
+
+.chat-message.user {
+    align-self: flex-end;
+    background: #1F5e48;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+/* 输入区 */
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    border-top: 1px solid rgba(26, 46, 42, 0.06);
+    flex-shrink: 0;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid rgba(26, 46, 42, 0.08);
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-input-area input:focus {
+    border-color: #1F5e48;
+}
+
+.chat-send-btn {
+    background: #1F5e48;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-send-btn:hover {
+    background: #184c3c;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .chat-window {
+        right: 10px;
+        left: 10px;
+        width: auto;
+        bottom: 70px;
+        max-height: 70vh;
+    }
+    .chat-fab {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+}
+        /* ===== 滚动条美化 ===== */
+        .modal-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(26, 46, 42, 0.15);
+            border-radius: 4px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 0;
+            }
+            .navbar .container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .logo {
+                font-size: 17px;
+            }
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 90px;
+            }
+            .hero .carousel-slide {
+                height: 180px;
+                min-height: unset;
+                aspect-ratio: unset;
+                
+            }
+            .hero-text-under {
+                padding: 24px 16px 36px;
+            }
+            .hero-text-under h1 {
+                font-size: 28px;
+            }
+            .hero-text-under p {
+                font-size: 14px;
+            }
+            .hero-buttons {
+                gap: 8px;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                font-size: 12px;
+                padding: 10px 22px;
+            }
+
+            .carousel-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+            .carousel-btn.prev {
+                left: 10px;
+            }
+            .carousel-btn.next {
+                right: 10px;
+            }
+
+            .section-title {
+                padding: 32px 16px 28px;
+            }
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+            .category-nav {
+                gap: 4px 10px;
+                margin-bottom: 24px;
+            }
+            .category-nav .cat-btn {
+                font-size: 12px;
+                padding: 4px 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .product-card {
+                padding: 14px 10px;
+            }
+            .product-card h4 {
+                font-size: 12px;
+            }
+            .product-card .price {
+                font-size: 14px;
+            }
+
+            .ingredient-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .ingredient-text h3 {
+                font-size: 22px;
+            }
+            .ingredients .carousel-slide {
+                aspect-ratio: 16 / 10;
+                min-height: 180px;
+            }
+
+            .data-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .data-item .number {
+                font-size: 32px;
+            }
+            .data-item .number .suffix {
+                font-size: 16px;
+            }
+
+            .story-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .story-text h3 {
+                font-size: 22px;
+            }
+
+            .cart-overlay {
+                width: 100%;
+                right: -100%;
+            }
+            .cart-overlay.open {
+                right: 0;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .carousel-dots .dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .modal-content {
+                padding: 24px 20px 20px;
+                max-height: 95vh;
+            }
+            .modal-product-name {
+                font-size: 20px;
+            }
+            .modal-product-price {
+                font-size: 24px;
+            }
+            .modal-spec {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .hero .carousel-slide {
+                aspect-ratio: 16 / 10;
+                min-height: 160px;
+            }
+            .hero-text-under h1 {
+                font-size: 22px;
+            }
+            .container {
+                padding: 0 14px;
+            }
+            .data-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .data-item .number {
+                font-size: 26px;
+                min-width: 50px;
+            }
+            .data-item .number .suffix {
+                font-size: 14px;
+            }
+            .carousel-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 13px;
+            }
+            .ingredients .carousel-slide {
+                aspect-ratio: 16 / 12;
+                min-height: 140px;
+            }
+            .category-nav .cat-btn {
+                font-size: 11px;
+                padding: 3px 10px;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                font-size: 11px;
+                padding: 8px 16px;
+            }
+            .modal-content {
+                padding: 18px 14px 16px;
+            }
+            .modal-product-image {
+                max-height: 200px;
+            }
+        }
+        /* ============================================================
+   新增：规格选择器（详情弹窗内）
+   ============================================================ */
+.modal-spec-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.modal-spec-selector .spec-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(26, 46, 42, 0.5);
+}
+
+.spec-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spec-btn {
+    padding: 6px 18px;
+    border: 1.5px solid rgba(26, 46, 42, 0.1);
+    border-radius: 20px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(26, 46, 42, 0.5);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Inter', sans-serif;
+}
+
+.spec-btn:hover {
+    border-color: #1F5e48;
+    color: #1F5e48;
+}
+
+.spec-btn.active {
+    background: #1F5e48;
+    color: #fff;
+    border-color: #1F5e48;
+    box-shadow: 0 4px 12px rgba(45, 125, 70, 0.2);
+}
+/* ===== 语言切换按钮 ===== */
+        .lang-switch button {
+            background: rgba(45, 125, 70, 0.08);
+            border: 1px solid rgba(45, 125, 70, 0.15);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1F5e48;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lang-switch button:hover {
+            background: #1F5e48;
+            color: #fff;
+            border-color: #1F5e48;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">海南<span>椰油</span>护肤</a>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav.home">首页</a></li>
+                <li><a href="#products" data-i18n="nav.products">产品系列</a></li>
+                <li><a href="#ingredients" data-i18n="nav.ingredients">海岛原料</a></li>
+                <li><a href="#data" data-i18n="nav.data">核心数据</a></li>
+                <li><a href="#brand" data-i18n="nav.brand">品牌故事</a></li>
+                <li><a href="#video" data-i18n="nav.video">宣传视频</a ></li>      <!-- 新增 -->
+                <li><a href="#reviews" data-i18n="nav.reviews">用户评价</a ></li>    <!-- 新增 -->
+                <li><a href="#contact" data-i18n="section.contact.title">联系我们</a></li>
+                <li class="lang-switch">
+                    <button id="langToggle" onclick="toggleLanguage()">EN</button>
+                </li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    🛒 <span class="badge" id="cartCount">0</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero 主视觉 ===== -->
+    <section class="hero" id="home">
+        <div class="carousel" id="heroCarousel">
+            <div class="carousel-track" id="heroTrack">
+                <div class="carousel-slide">
+                    <img src="首图人.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="海南椰林" />
+                </div>
+                <div class="carousel-slide">
+                    <img src="首图产品.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="海南椰林" />
+                </div>
+                <div class="carousel-slide">
+                    <img src="首图椰林.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="海岛沙滩" />
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="changeSlide('hero', -1)">‹</button>
+            <button class="carousel-btn next" onclick="changeSlide('hero', 1)">›</button>
+            <div class="carousel-dots" id="heroDots"></div>
+        </div>
+
+        <div class="hero-text-under">
+            <h1 data-i18n="hero.title">海岛纯净<span class="highlight">椰油护肤</span></h1>
+            <p data-i18n="hero.sub">取自海南椰林的自然滋养力量</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">探索系列</a>
+                <a href="#ingredients" class="btn-outline">海岛原料</a>
+                <a href="#data" class="btn-outline">核心数据</a>
+                <a href="#brand" class="btn-outline">品牌故事</a>
+                <a href="#video" class="btn-outline">宣传视频</a >    <!-- 新增 -->
+                <a href="#reviews" class="btn-outline">用户评价</a >  <!-- 新增 -->
+            </div>
+        </div>
+    </section>
+<!-- ===== 肤质测试推荐 ===== -->
+<section class="skin-test" id="skin-test">
+  <div class="container">
+    <div class="section-title">
+      <img class="section-title-bg" src="肤质测试.jpg" alt="背景图占位" />
+      <h2 data-i18n="section.skintest.title">肤质测试</h2>
+      <p data-i18n="section.skintest.sub">回答三个小问题，为你推荐最合适的产品</p >
+    </div>
+    <div class="skin-test-content">
+      <!-- 问题区域（由 JS 动态生成） -->
+      <div class="skin-test-questions" id="skinTestQuestions"></div>
+      <div class="skin-test-action">
+        <button class="btn-primary" id="skinTestBtn" onclick="getSkinTestResult()">
+          查看推荐
+        </button>
+      </div>
+      <!-- 推荐结果区域 -->
+      <div class="skin-test-results" id="skinTestResults" style="display:none;">
+        <h3 class="results-title">✨ 为你推荐</h3>
+        <div class="recommend-grid" id="recommendGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- ===== 产品系列 ===== -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <img class="section-title-bg" src="全部产品.jpg" alt="背景图占位" />
+                <h2 data-i18n="section.products.title">全部商品</h2>
+                <p data-i18n="section.products.sub">热带滋养护肤系列 · 天然椰油精粹</p>
+            </div>
+
+            <div class="category-nav" id="categoryNav">
+                <button class="cat-btn active" data-category="all">全部</button>
+                <button class="cat-btn" data-category="清洁">清洁</button>
+                <button class="cat-btn" data-category="护肤">护肤</button>
+                <button class="cat-btn" data-category="防晒">防晒</button>
+                <button class="cat-btn" data-category="香水香薰">香水香薰</button>
+                <button class="cat-btn" data-category="其他">其他</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- 产品卡片由 JS 动态渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 海岛原料 ===== -->
+    <section class="ingredients" id="ingredients">
+        <div class="container">
+            <div class="section-title">
+                <img class="section-title-bg" src="海岛原料.png" alt="背景图占位" />
+                <h2 data-i18n="section.ingredients.title">海岛原料</h2>
+                <p data-i18n="section.ingredients.sub">来自海南椰林的自然滋养 · 纯净无添加</p>
+            </div>
+            <div class="ingredient-content">
+                <div class="carousel" id="ingredientCarousel">
+                    <div class="carousel-track" id="ingredientTrack">
+                        <div class="carousel-slide">
+                            <img src="黎族人.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="椰子采摘" />
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="研究人员.png" style="width: 100%; height: 100%; object-fit: cover;" alt="冷压初榨" />
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="实验材料.png" style="width: 100%; height: 100%; object-fit: cover;" alt="黎族农户" />
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="changeSlide('ingredient', -1)">‹</button>
+                    <button class="carousel-btn next" onclick="changeSlide('ingredient', 1)">›</button>
+                    <div class="carousel-dots" id="ingredientDots"></div>
+                </div>
+                <div class="ingredient-text">
+                    <div class="sub">🌴 Tropical Coconut Care</div>
+                    <h3>来自海南的热带滋养</h3>
+                    <p>
+                        每一滴椰油都源自海南岛东郊椰林的优质老椰子，日照充足，雨水丰沛，
+                        造就了椰肉的高含油量与丰富营养。我们坚持人工采摘、冷压初榨，
+                        最大限度保留椰子中的维生素E和月桂酸等天然活性成分。
+                    </p>
+                    <p>
+                        从椰林到工厂，全程冷链运输，确保原料新鲜度。与当地黎族农户
+                        建立长期合作，保护传统种植方式，让每一瓶椰油膏都带着海岛
+                        的阳光与清风。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 品牌核心数据 ===== -->
+    <section class="brand-data" id="data">
+        <div class="container">
+            <div class="section-title" style="background:transparent; padding:0 0 32px;">
+                <h2 data-i18n="section.data.title">品牌核心数据</h2>
+                <p data-i18n="section.data.sub">源自海南海岛 · 用数据见证成长</p>
+            </div>
+            <div class="data-grid" id="dataGrid">
+                <div class="data-item">
+                    <div class="number" data-target="35" data-suffix="+">0</div>
+                    <div class="label">出口国家</div>
+                </div>
+                <div class="data-item">
+                    <div class="number" data-target="120" data-suffix="万+">0</div>
+                    <div class="label">全球海岛护肤爱好者</div>
+                </div>
+                <div class="data-item">
+                    <div class="number" data-target="42" data-suffix="">0</div>
+                    <div class="label">全系列护肤单品</div>
+                </div>
+                <div class="data-item">
+                    <div class="number" data-target="28" data-suffix="">0</div>
+                    <div class="label">原料与渠道合作方</div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- ===== 品牌故事上方横贯图片 ===== -->
+<section class="hero-image-banner">
+    <div class="banner-image-wrapper">
+        <img src="品牌故事横图.png" alt="关于我们" />
+         <!-- 文字叠加层 -->
+        <div class="banner-overlay">
+            <div class="banner-text">
+                <h2 data-i18n="banner.title">关于我们</h2>
+                <p data-i18n="banner.sub">以海南椰林为灵感，打造热带纯净护肤力量</p >
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== 品牌故事 ===== -->
+    <section class="brand-story" id="brand">
+        <div class="container">
+            <div class="story-layout">
+                <div class="story-image-placeholder">
+                    <img src="品牌故事.jpg" style="width: 100%; height: 100%; object-fit: cover;" alt="品牌故事配图" />
+                </div>
+                <div class="story-text">
+                    <h3 data-i18n="section.brand.title">品牌故事</h3>
+                    <p>
+                        <strong>海南纯净椰油护肤</strong> 扎根海南本土，依托海岛广袤椰林资源，甄选本地成熟椰子，就地萃取高活性椰油精粹。
+                    </p>
+                    <p>
+                        我们融合本土天然养护智慧与现代护肤科研，研发团队潜心开展原料研究与配方调试，保留椰子原生润养力，打造温和纯净的护肤系列。
+                    </p>
+                    <p>
+                        品牌恪守环保理念，采用简约可降解包装，拒绝过度包装消耗。坚持从海南原产地出发，以自然为原料，以科学为支撑，把热带椰林的纯净力量带给每一位使用者。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 宣传视频区 ===== -->
+<section class="video-section" id="video">
+    <div class="container">
+        <div class="section-title">
+            <img class="section-title-bg" src="全部产品.jpg" alt="背景图占位" />
+            <h2 data-i18n="section.video.title">📹 品牌宣传视频</h2>
+            <p data-i18n="section.video.sub">用AI镜头记录海南椰油膏的出海故事</p >
+        </div>
+        <div class="video-wrapper">
+            <!-- 视频占位：将 src 替换为你自己的视频链接 -->
+            <video controls poster="视频封面.jpg" style="width: 100%; max-width: 800px; border-radius: 12px;">
+                <source src="宣传视频.mp4" type="video/mp4">
+                您的浏览器不支持视频播放，请升级浏览器。
+            </video>
+            <div class="video-caption">
+                <span>🤖 AI 生成 · 60秒 · 多语种适配</span>
+                <span>🌴 海南椰油膏 · 从保亭到全球</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== 评论区 ===== -->
+<section class="review-section" id="reviews">
+    <div class="container">
+        <div class="section-title">
+        <img class="section-title-bg" src="用户评价.png" alt="背景图占位" />
+            <h2 data-i18n="section.reviews.title">💬 用户评价</h2>
+            <p data-i18n="section.reviews.sub">来自全球海岛护肤爱好者的真实反馈</p >
+        </div>
+
+        <!-- 评论列表 -->
+        <div class="review-list" id="reviewList">
+            <!-- 由 JS 动态渲染 -->
+        </div>
+
+        <!-- 发表评论表单 -->
+        <div class="review-form">
+            <h4>写下你的评价</h4>
+            <form id="reviewForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reviewName">昵称</label>
+                        <input type="text" id="reviewName" placeholder="如：海岛小椰" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewRating">评分</label>
+                        <select id="reviewRating">
+                            <option value="5">⭐⭐⭐⭐⭐ 五星</option>
+                            <option value="4">⭐⭐⭐⭐ 四星</option>
+                            <option value="3">⭐⭐⭐ 三星</option>
+                            <option value="2">⭐⭐ 二星</option>
+                            <option value="1">⭐ 一星</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewContent">评价内容</label>
+                    <textarea id="reviewContent" rows="3" placeholder="分享你的使用感受..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">提交评价</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== 联系我们 ===== -->
+    <section style="padding: 50px 0 60px; background: #f3f7f4;" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <img class="section-title-bg" src="联系我们.png" alt="背景图占位" />
+                <h2>联系我们</h2>
+            </div>
+            <div style="text-align: center; color: rgba(26,46,42,0.5); font-size: 14px; line-height: 2;">
+    <p>
+        <span class="lang-zh">📧 邮箱：contact@hainancoconut.com</span>
+        <span class="lang-en" style="display:none;">📧 Email: contact@hainancoconut.com</span>
+    </p >
+    <p>
+        <span class="lang-zh">📞 客服热线：400-888-XXXX</span>
+        <span class="lang-en" style="display:none;">📞 Hotline: 400-888-XXXX</span>
+    </p >
+    <p>
+        <span class="lang-zh">📍 地址：海南省海口市美兰区江东大道 XXX 号</span>
+        <span class="lang-en" style="display:none;">📍 Address: No. XXX, Jiangdong Avenue, Meilan District, Haikou, Hainan</span>
+    </p >
+</div>
+        </div>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="brand">海南<span>椰油</span>护肤</div>
+            <ul class="footer-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#products">产品系列</a></li>
+                <li><a href="#ingredients">海岛原料</a></li>
+                <li><a href="#data">核心数据</a></li>
+                <li><a href="#brand">品牌故事</a></li>
+                <li><a href="#video">宣传视频</a ></li>
+                <li><a href="#reviews">用户评价</a ></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.25);">
+                © 2026 海南椰油护肤 · 海岛纯净，自然滋养
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== 购物车侧栏 ===== -->
+    <div class="cart-overlay-backdrop" id="cartBackdrop" onclick="toggleCart()"></div>
+    <div class="cart-overlay" id="cartPanel">
+        <div class="cart-header">
+            <h3>🛒 我的购物车</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems">
+            <p style="color: rgba(26,46,42,0.3); text-align: center; padding: 40px 0;">
+                购物车是空的
+            </p>
+        </div>
+        <div id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span>总计</span>
+                <span class="amount" id="cartTotal">¥0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-checkout" onclick="checkout()">去结算</button>
+                <button class="btn-clear" onclick="clearCart()">🗑️ 一键清空</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 产品详情弹窗 ===== -->
+    <div class="modal-overlay" id="productModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-product-image" id="modalImage">📷 产品主图</div>
+            <div class="modal-product-name" id="modalName">海南椰油膏</div>
+            <div class="modal-product-sub" id="modalSub">热带椰油精粹 · 润泽修护肌肤</div>
+            <div class="modal-product-price" id="modalPrice">¥198.00</div>
+
+            <div class="modal-tags" id="modalTags">
+                <span class="tag-item">天然椰油</span>
+                <span class="tag-item dark">清润不腻</span>
+                <span class="tag-item">滋润养护</span>
+            </div>
+
+            <div class="modal-spec-selector" id="modalSpecSelector">
+                <span class="spec-label">规格：</span>
+                <div class="spec-buttons" id="specButtons">
+                    <!-- 由 JS 动态生成 -->
+                </div>
+            </div>
+
+            <button class="modal-btn-buy" id="modalBuyBtn" onclick="buyFromModal()">立即购买</button>
+
+            <div class="modal-detail-title" data-i18n="modal.detailTitle">产品详情</div>
+            <div class="modal-detail-text" id="modalDetail">
+                <span class="lang-zh">椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气</span>
+                <span class="lang-en" style="display:none;">Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance</span>
+            </div>
+
+            <div class="modal-detail-title" style="margin-top:6px; border-top:none; padding-top:4px;" data-i18n="modal.ingredientTitle">核心成分</div>
+            <div class="modal-ingredient-tags" id="modalIngredients">
+    <!-- 中文 -->
+    <span class="lang-zh">
+        <span class="ing-tag">椰子油</span>
+        <span class="ing-tag">甘油</span>
+        <span class="ing-tag">矿油</span>
+        <span class="ing-tag">丙二醇</span>
+        <span class="ing-tag">月桂醇聚醚-7</span>
+    </span>
+    <!-- 英文 -->
+    <span class="lang-en" style="display:none;">
+        <span class="ing-tag">Coconut Oil</span>
+        <span class="ing-tag">Glycerin</span>
+        <span class="ing-tag">Mineral Oil</span>
+        <span class="ing-tag">Propylene Glycol</span>
+        <span class="ing-tag">Laureth-7</span>
+    </span>
+</div>
+        </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div class="toast" id="toast">✅ 已加入购物车</div>
+
+    <script>
+        // ============================================================
+//  语言数据字典
+// ============================================================
+const i18n = {
+    // ----- 导航栏 -----
+    'nav.home': { zh: '首页', en: 'Home' },
+    'nav.products': { zh: '产品系列', en: 'Products' },
+    'nav.ingredients': { zh: '海岛原料', en: 'Ingredients' },
+    'nav.data': { zh: '核心数据', en: 'Data' },
+    'nav.brand': { zh: '品牌故事', en: 'Story' },
+    'nav.video': { zh: '宣传视频', en: 'Video' },
+    'nav.reviews': { zh: '用户评价', en: 'Reviews' },
+    'nav.cart': { zh: '购物车', en: 'Cart' },
+
+    // ----- Hero 区 -----
+    'hero.title': { zh: '海岛纯净椰油护肤', en: 'Island Pure Coconut Skincare' },
+    'hero.sub': { zh: '取自海南椰林的自然滋养力量', en: 'Natural Nourishment from Hainan Coconut Groves' },
+    'hero.btn.explore': { zh: '探索系列', en: 'Explore' },
+    'hero.btn.ingredients': { zh: '海岛原料', en: 'Ingredients' },
+    'hero.btn.data': { zh: '核心数据', en: 'Data' },
+    'hero.btn.brand': { zh: '品牌故事', en: 'Story' },
+    'hero.btn.video': { zh: '宣传视频', en: 'Video' },
+    'hero.btn.reviews': { zh: '用户评价', en: 'Reviews' },
+
+    // ----- 板块标题 -----
+    'section.products.title': { zh: '全部商品', en: 'All Products' },
+    'section.products.sub': { zh: '热带滋养护肤系列 · 天然椰油精粹', en: 'Tropical Skincare · Natural Coconut Essence' },
+    'section.ingredients.title': { zh: '海岛原料', en: 'Island Ingredients' },
+    'section.ingredients.sub': { zh: '来自海南椰林的自然滋养 · 纯净无添加', en: 'Natural Nourishment from Hainan · Pure & Additive-Free' },
+    'section.data.title': { zh: '品牌核心数据', en: 'Brand Data' },
+    'section.data.sub': { zh: '源自海南海岛 · 用数据见证成长', en: 'From Hainan · Growing with Data' },
+    'section.brand.title': { zh: '关于我们', en: 'About Us' },
+    'section.video.title': { zh: '品牌宣传视频', en: 'Brand Video' },
+    'section.video.sub': { zh: '用AI镜头记录海南椰油膏的出海故事', en: 'AI-Powered Story of Hainan Coconut Oil' },
+    'section.reviews.title': { zh: '用户评价', en: 'Reviews' },
+    'section.reviews.sub': { zh: '来自全球海岛护肤爱好者的真实反馈', en: 'Real Feedback from Global Skincare Lovers' },
+    'section.contact.title': { zh: '联系我们', en: 'Contact Us' },
+    'section.contact.sub': { zh: '海南 · 海口 · 江东新区 · 椰油护肤品牌中心', en: 'Hainan · Haikou · Jiangdong New District · Coconut Skincare Center' },
+    'section.skintest.title': { zh: '肤质测试', en: 'Skin Test' },
+'section.skintest.sub': { zh: '回答三个小问题，为你推荐最合适的产品', en: 'Answer three questions to get personalized recommendations' },
+'skintest.viewBtn': { zh: '查看推荐', en: 'View Recommendations' },
+'skintest.resultsTitle': { zh: '✨ 为你推荐', en: '✨ Recommended for You' },
+'skintest.noResult': { zh: '暂未找到完全匹配的产品，试试调整答案～', en: 'No perfect match yet, try adjusting your answers~' },
+'skintest.alert': { zh: '请先完成所有问题哦～', en: 'Please answer all questions first~' },
+'skintest.q1.title': { zh: '1. 你的肤质是？', en: '1. What is your skin type?' },
+'skintest.q2.title': { zh: '2. 你最想改善的肌肤问题是？', en: '2. What skin concern do you want to improve?' },
+'skintest.q3.title': { zh: '3. 你偏好的产品质地是？', en: '3. What texture do you prefer?' },
+'skintest.opt.q1.0': { zh: '干性', en: 'Dry' },
+'skintest.opt.q1.1': { zh: '油性', en: 'Oily' },
+'skintest.opt.q1.2': { zh: '混合性', en: 'Combination' },
+'skintest.opt.q1.3': { zh: '敏感性', en: 'Sensitive' },
+'skintest.opt.q2.0': { zh: '干燥缺水', en: 'Dryness & Dehydration' },
+'skintest.opt.q2.1': { zh: '出油/毛孔', en: 'Oiliness / Pores' },
+'skintest.opt.q2.2': { zh: '暗沉无光', en: 'Dullness' },
+'skintest.opt.q2.3': { zh: '敏感泛红', en: 'Sensitivity & Redness' },
+'skintest.opt.q3.0': { zh: '清爽水润', en: 'Light & Hydrating' },
+'skintest.opt.q3.1': { zh: '滋润厚重', en: 'Rich & Nourishing' },
+'skintest.opt.q3.2': { zh: '轻薄不油腻', en: 'Light & Non-greasy' },
+'skintest.opt.q3.3': { zh: '都可以', en: 'Any' },
+    //品牌故事上方横管图标题
+    'banner.title': { zh: '关于我们', en: 'About Us' },
+    'banner.sub': { zh: '以海南椰林为灵感，打造热带纯净护肤力量', en: 'Inspired by Hainan\'s coconut groves, creating pure tropical skincare power' },
+    // ----- 产品分类 -----
+    'category.all': { zh: '全部', en: 'All' },
+    'category.清洁': { zh: '清洁', en: 'Cleanser' },
+    'category.护肤': { zh: '护肤', en: 'Skincare' },
+    'category.防晒': { zh: '防晒', en: 'Sunscreen' },
+    'category.香水香薰': { zh: '香水香薰', en: 'Perfume' },
+    'category.其他': { zh: '其他', en: 'Others' },
+
+    // ----- 产品卡片 -----
+    'product.add': { zh: '加入购物车', en: 'Add to Cart' },
+    'product.detail': { zh: '查看详情 ›', en: 'Details ›' },
+    'product.noProduct': { zh: '😕 该分类暂无商品，敬请期待', en: '😕 No products in this category yet' },
+
+    // ----- 弹窗 -----
+    'modal.buy': { zh: '立即购买', en: 'Buy Now' },
+    'modal.detailTitle': { zh: '产品详情', en: 'Product Details' },
+    'modal.ingredientTitle': { zh: '核心成分', en: 'Key Ingredients' },
+    'modal.specLabel': { zh: '规格：', en: 'Size: ' },
+
+    // ----- 购物车 -----
+    'cart.empty': { zh: '购物车是空的', en: 'Cart is empty' },
+    'cart.total': { zh: '总计', en: 'Total' },
+    'cart.checkout': { zh: '去结算', en: 'Checkout' },
+    'cart.clear': { zh: '🗑️ 一键清空', en: '🗑️ Clear All' },
+    'cart.clearConfirm': { zh: '确定要清空购物车吗？', en: 'Clear all items?' },
+    'cart.emptyMsg': { zh: '🛒 购物车已经是空的', en: '🛒 Cart is already empty' },
+    'cart.cleared': { zh: '🗑️ 购物车已清空', en: '🗑️ Cart cleared' },
+    
+
+    // ----- Toast -----
+    'toast.added': { zh: '✅ 已加入购物车', en: '✅ Added to Cart' },
+    'toast.orderSubmitted': { zh: '🧾 订单已提交,感谢购买！', en: '🧾 Order Submitted, Thank You for Your Purchase!' },
+    'toast.review': { zh: '✅ 感谢你的评价！', en: '✅ Thank you for your review!' },
+// ----- AI 客服 -----
+'chat.welcome': { zh: '你好！我是AI客服小椰，有什么可以帮你的吗？', en: 'Hello! I\'m AI assistant Coco, how can I help you?' },
+'chat.placeholder': { zh: '输入问题...', en: 'Type your question...' },
+'chat.send': { zh: '发送', en: 'Send' },
+'chat.title': { zh: 'AI 客服小椰', en: 'AI Assistant Coco' },
+'chat.subtitle': { zh: '7×24小时在线', en: 'Online 24/7' },
+'chat.quick1': { zh: '🛍️ 产品咨询', en: '🛍️ Product' },
+'chat.quick2': { zh: '🚚 物流配送', en: '🚚 Shipping' },
+'chat.quick3': { zh: '🔧 售后服务', en: '🔧 Support' },
+    // ----- 评论区 -----
+    'review.placeholder': { zh: '还没有评价，快来写下你的感受吧 🌴', en: 'No reviews yet. Share your thoughts! 🌴' },
+    'review.form.title': { zh: '写下你的评价', en: 'Write a Review' },
+    'review.form.name': { zh: '昵称', en: 'Name' },
+    'review.form.namePlaceholder': { zh: '如：海岛小椰', en: 'e.g. Coconut Lover' },
+    'review.form.rating': { zh: '评分', en: 'Rating' },
+    'review.form.content': { zh: '评价内容', en: 'Your Review' },
+    'review.form.contentPlaceholder': { zh: '分享你的使用感受...', en: 'Share your experience...' },
+    'review.form.submit': { zh: '提交评价', en: 'Submit Review' },
+    'review.stars.5': { zh: '⭐⭐⭐⭐⭐ 五星', en: '⭐⭐⭐⭐⭐ 5 Stars' },
+    'review.stars.4': { zh: '⭐⭐⭐⭐ 四星', en: '⭐⭐⭐⭐ 4 Stars' },
+    'review.stars.3': { zh: '⭐⭐⭐ 三星', en: '⭐⭐⭐ 3 Stars' },
+    'review.stars.2': { zh: '⭐⭐ 二星', en: '⭐⭐ 2 Stars' },
+    'review.stars.1': { zh: '⭐ 一星', en: '⭐ 1 Star' },
+
+    // ----- 视频区 -----
+    'video.caption.ai': { zh: '🤖 AI 生成 · 60秒 · 多语种适配', en: '🤖 AI Generated · 60s · Multilingual' },
+    'video.caption.story': { zh: '🌴 海南椰油膏 · 从保亭到全球', en: '🌴 Hainan Coconut Oil · From Baoting to the World' },
+
+    // ----- 品牌故事 -----
+    'brand.story.p1': { zh: '海南纯净椰油护肤 扎根海南本土，依托海岛广袤椰林资源，甄选本地成熟椰子，就地萃取高活性椰油精粹。', en: 'Hainan Coconut Skincare is rooted in Hainan, leveraging the vast coconut forests of the island. We select locally mature coconuts and extract high-activity coconut oil essence on-site.' },
+    'brand.story.p2': { zh: '我们融合本土天然养护智慧与现代护肤科研，研发团队潜心开展原料研究与配方调试，保留椰子原生润养力，打造温和纯净的护肤系列。', en: 'We integrate local natural care wisdom with modern skincare research. Our R&D team is dedicated to raw material research and formula optimization, preserving the innate nourishing power of coconuts to create gentle and pure skincare products.' },
+    'brand.story.p3': { zh: '品牌恪守环保理念，采用简约可降解包装，拒绝过度包装消耗。坚持从海南原产地出发，以自然为原料，以科学为支撑，把热带椰林的纯净力量带给每一位使用者。', en: 'Our brand adheres to the concept of environmental protection, uses simple and biodegradable packaging, and refuses excessive packaging waste. It insists on starting from the Hainan origin, using natural ingredients and relying on science to bring the pure power of tropical coconut groves to every user.' },
+
+    // ----- 联系我们 -----
+    'contact.email': { zh: '📧 邮箱：', en: '📧 Email: ' },
+    'contact.phone': { zh: '📞 客服热线：', en: '📞 Hotline: ' },
+    'contact.address': { zh: '📍 地址：', en: '📍 Address: ' },
+
+    // ----- 页脚 -----
+    'footer.brand': { zh: '海南椰油护肤', en: 'Hainan Coconut Skincare' },
+    'footer.copyright': { zh: '© 2026 海南椰油护肤 · 海岛纯净，自然滋养', en: '© 2026 Hainan Coconut Skincare · Pure Island, Natural Nourishment' },
+};
+
+// ============================================================
+//  获取翻译
+// ============================================================
+let currentLang = localStorage.getItem('lang') || 'zh';
+
+function t(key) {
+    const entry = i18n[key];
+    if (!entry) return key;
+    return entry[currentLang] || entry['zh'] || key;
+}
+        // ============================================================
+        //  产品数据（在这里编辑每个产品的信息）
+        // ============================================================
+        const productsData = [{
+            id: 1,
+            name: '海南椰油膏',
+            name_en: 'Hainan Coconut Oil Cream',
+            sub: '热带椰油精粹 · 润泽修护肌肤',
+            price: 128.00,
+            category: '护肤',
+            image: '椰油膏2.jpg',
+            tags: ['天然椰油', '清润不腻', '滋润养护'],
+            specs: [
+                { label: '50g',price: 128.00,image: '椰油膏2.jpg' },
+                { label: '100g',price: 248.00,image: '椰油膏1.jpg'}
+            ],
+            detail: '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气',
+            ingredients: ['椰子油', '甘油', '矿油', '丙二醇', '月桂醇聚醚-7']
+        }, {
+            id: 2,
+            name: '海南椰油滋润霜',
+            name_en: 'Hainan Coconut Oil Moisturizing Facial Cream',
+            sub: '深层滋润 · 锁水保湿',
+            price: 148.00,
+            category: '护肤',
+            image: '滋润霜.jpg',
+            tags: ['深层滋润', '锁水', '保湿'],
+            specs: [
+                {
+                    label: '50g',
+                    price: 148.00,
+                    image: '滋润霜.jpg'
+                }],
+            detail: '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。',
+            ingredients: ['椰子油', '乳木果油', '维生素E']
+        }, {
+            id: 3,
+            name: '海南椰油护手霜',
+            name_en:'Hainan Coconut Oil Hand Cream',
+            sub: '柔嫩双手 · 持久滋润',
+            price: 29.00,
+            category: '护肤',
+            image: '护手霜.jpg',
+            tags: ['柔嫩双手', '持久滋润', '清香'],
+            specs: [
+                {
+                    label: '30ml',
+                    price: 29.00,
+                    image: '护手霜.jpg'
+                }
+            ],
+            detail: '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。',
+            ingredients: ['椰子油', '甘油', '尿囊素']
+        }, {
+            id: 4,
+            name: '海南椰油洗面奶',
+            name_en:'Hainan Coconut Oil Facial Cleanser',
+            sub: '温和洁净 · 水润不紧绷',
+            price: 78.00,
+            category: '清洁',
+            image: '洗面奶大.jpg',
+            tags: ['温和洁净', '水润', '不紧绷'],
+            specs: [
+                {
+                    label: '100ml',
+                    price: 78.00,
+                    image: '洗面奶小.jpg'
+                },
+                {
+                    label: '200ml',
+                    price: 128.00,
+                    image: '洗面奶大.jpg'
+                }
+            ],
+            detail: '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。',
+            ingredients: ['椰子油', '氨基酸表活', '甘油']
+        }, {
+            id: 5,
+            name: '椰油保湿面膜',
+            name_en: 'Coconut Oil Moisturizing Mask',
+            sub: '深度补水 · 焕活肌肤',
+            price: 198.00,
+            category: '护肤',
+            image: '面膜.jpg',
+            tags: ['深度补水', '焕活', '5片装'],
+            specs: [{ label: '5片装', price: 198.00 }],
+            detail: '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。',
+            ingredients: ['椰子油', '玻尿酸', '海藻糖']
+        }, {
+            id: 6,
+            name: '椰感清透防晒霜',
+            name_en: 'Coconut Lightweight Sunscreen',
+            sub: '清透防晒 · 水感不油腻',
+            price: 79.00,
+            category: '防晒',
+            image: '防晒霜.jpg',
+            tags: ['清透', '防晒', '水感不油腻','SPF50+'],
+            specs: [{ label: '50g', price: 79.00 }],
+            detail: '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。',
+            ingredients: ['椰子油', '物理防晒剂', '维生素E']
+        }, {
+            id: 7,
+            name: '椰油修护喷雾',
+            name_en: 'Coconut Oil Repair Spray',
+            sub: '舒缓修护 · 随时补水',
+            price: 53.00,
+            category: '护肤',
+            image: '喷雾.jpg',
+            tags: ['舒缓修护', '随时补水', '清爽'],
+            specs: [
+                {
+                    label: '100ml',
+                    price: 53.00,
+                    image: '喷雾.jpg'
+                }
+            ],
+            detail: '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。',
+            ingredients: ['椰子油', '温泉矿物', '玻尿酸']
+        }, {
+            id: 8,
+            name: '椰子润唇膏',
+            name_en: 'Coconut Lip Balm',
+            sub: '滋润双唇 · 自然光泽',
+            price: 19.00,
+            category: '护肤',
+            image: '唇膏.jpg',
+            tags: ['滋润双唇', '自然光泽', '天然'],
+            specs: [
+                {
+                    label: '4.5g',
+                    price: 19.00
+                }
+            ],
+            detail: '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。',
+            ingredients: ['椰子油', '蜂蜡', '维生素E']
+        }, {
+            id: 9,
+            name: '海岛椰香香水',
+            name_en: 'Island Coconut Fragrance Perfume',
+            sub: '热带风情 · 清新自然',
+            price: 168.00,
+            category: '香水香薰',
+            image: '香水.jpg',
+            tags: ['热带风情', '清新自然', '持久香气'],
+            specs: [
+                {
+                    label: '30ml',
+                    price: 168.00,
+                    image: '香水.jpg'
+                }
+            ],
+            detail: '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。',
+            ingredients: ['椰子香调', '柑橘', '檀香']
+        }, {
+            id: 11,
+            name: '海岛椰香香熏',
+            name_en: 'Island Coconut Fragrance Diffuser',
+            sub: '热带风情 · 清新自然',
+            price: 68.00,
+            category: '香水香薰',
+            image: '香薰.jpg',
+            tags: ['热带风情', '清新自然', '持久香气'],
+            specs: [
+                {
+                    label: '120ml',
+                    price: 68.00,
+                    image: '香薰.jpg'
+                }
+            ],
+            detail: '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。',
+            ingredients: ['椰子香调', '柑橘', '檀香']
+        }, {
+            id: 12,
+            name: '海南椰油按摩油',
+            name_en: 'Hainan Coconut Oil Massage Oil',
+            sub: '舒缓放松 · 滋养肌肤',
+            price: 108.00,
+            category: '其他',
+            image: '按摩油.jpg',
+            tags: ['舒缓放松', '滋养肌肤', '100ml'],
+            specs: [
+                {
+                    label: '100ml',
+                    price: 108.00,
+                    image: '按摩油.jpg'
+                }
+            ],
+            detail: '椰油精粹与天然植物精油融合，深层滋养肌肤，舒缓放松身心。',
+            ingredients: ['椰子油', '荷荷巴油', '薰衣草精油']
+        }, {
+            id: 10,
+            name: '椰油旅行套装',
+            name_en: 'Hainan Coconut Oil Travel Set',
+            sub: '一包出行 · 全面呵护',
+            price: 328.00,
+            category: '其他',
+            image: '组合5.jpg',
+            tags: ['便携套装', '全面呵护', '出行必备'],
+            specs: [
+                {
+                    label: '3件套',
+                    price: 328.00,
+                    image: '组合3.jpg'
+                },
+                {
+                    label: '5件套',
+                    price: 528.00,
+                    image: '组合5.jpg'
+                }
+            ],
+            detail: '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。',
+            ingredients: ['椰子油', '玻尿酸', '维生素E']
+        }];
+// ============================================================
+// 肤质测试数据与规则
+// ============================================================
+const skinTestQuestions = [
+    {
+        id: 1,
+        title: '1. 你的肤质是？',
+        options: ['干性', '油性', '混合性', '敏感性']
+    },
+    {
+        id: 2,
+        title: '2. 你最想改善的肌肤问题是？',
+        options: ['干燥缺水', '出油/毛孔', '暗沉无光', '敏感泛红']
+    },
+    {
+        id: 3,
+        title: '3. 你偏好的产品质地是？',
+        options: ['清爽水润', '滋润厚重', '轻薄不油腻', '都可以']
+    }
+];
+
+// 用户选择的答案（初始为空）
+let skinTestAnswers = {
+    q1: null,
+    q2: null,
+    q3: null
+};
+let currentRecommendedProducts = null; // 当前推荐的产品ID列表
+
+// 根据问题1（肤质）的基础推荐产品ID
+const skinTypeBaseMap = {
+    '干性': [1, 2, 3, 8, 12],
+    '油性': [4, 6, 7, 8],
+    '混合性': [5, 6, 7, 8, 9],
+    '敏感性': [1, 7, 8, 12]
+};
+
+// 根据问题2（改善问题）的产品ID（用于过滤/排序）
+const concernMap = {
+    '干燥缺水': [1, 2, 3, 8, 12],
+    '出油/毛孔': [4, 6, 7],
+    '暗沉无光': [5, 7, 9],
+    '敏感泛红': [1, 7, 8, 12]
+};
+
+// 根据问题3（质地偏好）排序权重（可简单忽略或用于微调，这里仅演示使用）
+const texturePriority = {
+    '清爽水润': [4, 6, 7, 8, 5],
+    '滋润厚重': [1, 2, 3, 8, 12],
+    '轻薄不油腻': [4, 6, 7, 8],
+    '都可以': [] // 不改变
+};
+// ============================================================
+// AI 客服回复规则（关键词匹配）
+// ============================================================
+const chatRules = [
+    {
+        keywords: ['你好', '嗨', 'hello', 'hey', 'good morning', 'good afternoon'],
+        reply_zh: '你好呀！我是AI客服小椰 🌴 有什么可以帮你的吗？',
+        reply_en: 'Hello! I\'m AI assistant Coco 🌴 How can I help you?'
+    },
+    {
+        keywords: ['产品', '推荐', '适合', '肤质', '干皮', '油皮', '敏感', 'product', 'recommend', 'suitable', 'skin type', 'dry skin', 'oily skin', 'sensitive'],
+        reply_zh: '我们有多款海南椰油护肤产品，例如：椰油膏（滋润修护）、滋润霜（深层保湿）、防晒霜（清透防护）等。你可以参与我们的肤质测试，获取个性化推荐～',
+        reply_en: 'We have various Hainan coconut skincare products: Coconut Oil Cream (nourishing), Moisturizing Cream (deep hydration), Sunscreen (light protection), etc. Take our skin type test to get personalized recommendations!'
+    },
+    {
+        keywords: ['物流', '发货', '快递', '多久', '配送', '运费', 'shipping', 'delivery', 'logistics', 'track', 'ship', 'freight'],
+        reply_zh: '我们默认使用顺丰快递，下单后48小时内发货，全国大部分地区2-4天送达。满199元包邮哦～',
+        reply_en: 'We use SF Express by default. Orders ship within 48 hours, and most areas in China receive within 2-4 days. Free shipping on orders over ¥199.'
+    },
+    {
+        keywords: ['售后', '退换', '退款', '质量问题', '过敏', 'support', 'after-sales', 'return', 'refund', 'quality issue', 'allergy'],
+        reply_zh: '如遇质量问题或过敏情况，请在签收后7天内联系客服，我们支持无理由退换货（需保证商品未拆封）。售后服务热线：400-888-XXXX。',
+        reply_en: 'For quality issues or allergies, please contact us within 7 days of receipt. We support return/exchange (unopened). Hotline: 400-888-XXXX.'
+    },
+    {
+        keywords: ['成分', '椰油', '天然', '安全', 'ingredient', 'coconut oil', 'natural', 'safe'],
+        reply_zh: '我们的产品以海南原产椰子油为核心，搭配甘油、维生素E等温和成分，不添加酒精、香精，敏感肌也可安心使用。',
+        reply_en: 'Our products are based on Hainan coconut oil, combined with gentle ingredients like glycerin and vitamin E. No alcohol or artificial fragrance added, suitable for sensitive skin.'
+    },
+    {
+        keywords: ['价格', '优惠', '折扣', '便宜', 'price', 'discount', 'coupon', 'promotion', 'cheap'],
+        reply_zh: '目前店铺有多款热销单品限时优惠，加入购物车可查看最新价格。关注我们还可领取新人券哦！',
+        reply_en: 'We have limited-time offers on popular items. Add to cart to see the latest price. Follow us to get a newcomer coupon!'
+    },
+    {
+        keywords: ['地址', '门店', '实体店', '哪里买', 'address', 'store', 'location', 'where to buy'],
+        reply_zh: '我们目前在海南海口设有品牌体验店，地址：海口市美兰区江东大道 XXX 号。线上可通过本网站直接购买。',
+        reply_en: 'We have a brand experience store in Haikou, Hainan. Address: No. XXX, Jiangdong Avenue, Meilan District. You can also purchase online here.'
+    }
+];
+
+// 默认回复（未匹配到关键词时）
+const defaultReply = {
+    zh: '抱歉，这个问题我还没学会呢～你可以换个方式问我，或拨打客服热线 400-888-XXXX。',
+    en: 'Sorry, I haven\'t learned that yet. You can ask another question or call our hotline 400-888-XXXX.'
+};
+        // ============================================================
+        //  渲染产品卡片
+        // ============================================================
+        const productGrid = document.getElementById('productGrid');
+
+        function renderProducts() {
+    let html = '';
+    productsData.forEach((p, index) => {
+        const catTrans = t('category.' + p.category) || p.category;
+        // ⭐ 关键：这里必须生成 <img> 标签
+        const imageHtml = `<img src="${p.image}" alt="${p.name}" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" />`;
+        html += `
+            <div class="product-card" data-category="${p.category}" data-index="${index}">
+                <div class="product-image-placeholder">${imageHtml}</div>
+                <span class="tag">${catTrans}</span>
+                <h4>${p.name}<br><span style="font-size:12px; font-weight:400; color:rgba(26,46,42,0.4);">${p.name_en || ''}</span></h4>
+                <div class="price">¥${p.price.toFixed(2)}</div>
+                <button class="btn-add" onclick="event.stopPropagation(); addToCart('${p.name}', ${p.price}, '${p.image}')">${t('product.add')}</button>
+                <button class="btn-detail" onclick="event.stopPropagation(); openModal(${index})">${t('product.detail')}</button>
+            </div>
+        `;
+    });
+    html += `<div class="no-product-msg" id="noProductMsg">${t('product.noProduct')}</div>`;
+    productGrid.innerHTML = html;
+
+    // 重新应用分类筛选
+    const activeCat = document.querySelector('.cat-btn.active');
+    if (activeCat) {
+        const category = activeCat.dataset.category;
+        const cards = document.querySelectorAll('.product-card');
+        let visibleCount = 0;
+        cards.forEach(card => {
+            const cardCat = card.dataset.category;
+            if (category === 'all' || cardCat === category) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+        const noMsg = document.getElementById('noProductMsg');
+        if (noMsg) {
+            if (visibleCount === 0) {
+                noMsg.classList.add('show');
+            } else {
+                noMsg.classList.remove('show');
+            }
+        }
+    }
+}
+
+function renderSkinTestQuestions() {
+    const container = document.getElementById('skinTestQuestions');
+    if (!container) return;
+
+    let html = '';
+    skinTestQuestions.forEach(q => {
+        let titleKey = '';
+        if (q.id === 1) titleKey = 'skintest.q1.title';
+        else if (q.id === 2) titleKey = 'skintest.q2.title';
+        else if (q.id === 3) titleKey = 'skintest.q3.title';
+        const title = t(titleKey) || q.title;
+
+        const optionsHtml = q.options.map(opt => {
+            const optKey = `skintest.opt.q${q.id}.${q.options.indexOf(opt)}`;
+            const displayText = t(optKey) || opt;
+            const selected = skinTestAnswers['q' + q.id] === opt;
+            const activeClass = selected ? ' active' : '';
+            return `<button class="option-btn${activeClass}" data-question="${q.id}" data-value="${opt}">${displayText}</button>`;
+        }).join('');
+
+        html += `
+            <div class="question-block" data-question="${q.id}">
+                <h4>${title}</h4>
+                <div class="options">${optionsHtml}</div>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+
+    // ✅ 绑定选项按钮点击事件（正确的位置）
+    document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const qId = this.dataset.question;
+            const value = this.dataset.value;
+            document.querySelectorAll(`.option-btn[data-question="${qId}"]`).forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            skinTestAnswers['q' + qId] = value;
+            checkSkinTestReady();
+        });
+    });
+}
+let chatQuickBound = false;
+
+function bindChatQuickEvents() {
+    if (chatQuickBound) return;
+    chatQuickBound = true;
+    document.querySelectorAll('.quick-q-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const type = this.dataset.type;
+            let question;
+            if (type === 'product') {
+                question = currentLang === 'zh' ? '产品咨询' : 'Product inquiry';
+            } else if (type === 'shipping') {
+                question = currentLang === 'zh' ? '物流配送' : 'Shipping';
+            } else if (type === 'support') {
+                question = currentLang === 'zh' ? '售后服务' : 'After-sales support';
+            }
+            document.getElementById('chatInput').value = question;
+            sendChatMessage();
+        });
+    });
+
+    // 也可以在这里绑定输入框回车事件，但为了清晰，输入框事件可以单独绑定一次
+}
+
+function checkSkinTestReady() {
+    const btn = document.getElementById('skinTestBtn');
+    if (skinTestAnswers.q1 && skinTestAnswers.q2 && skinTestAnswers.q3) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+    } else {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+    }
+}
+function getSkinTestResult() {
+    const q1 = skinTestAnswers.q1;
+    const q2 = skinTestAnswers.q2;
+    const q3 = skinTestAnswers.q3;
+
+    if (!q1 || !q2 || !q3) {
+        alert(t('skintest.alert'));
+        return;
+    }
+
+    // 第一步：基于肤质获得基础推荐列表
+    let recommendedIds = skinTypeBaseMap[q1] || [];
+    // 第二步：结合改善问题，取交集（若交集为空则保留基础列表）
+    const concernIds = concernMap[q2] || [];
+    const intersection = recommendedIds.filter(id => concernIds.includes(id));
+    if (intersection.length > 0) {
+        recommendedIds = intersection;
+    }
+    // 第三步：根据质地偏好调整顺序（可选）
+    const priorityList = texturePriority[q3] || [];
+    if (priorityList.length > 0) {
+        // 将优先级高的排前面
+        recommendedIds.sort((a, b) => {
+            const indexA = priorityList.indexOf(a);
+            const indexB = priorityList.indexOf(b);
+            if (indexA === -1) return 1;
+            if (indexB === -1) return -1;
+            return indexA - indexB;
+        });
+    }
+
+    // 取前4个产品（或全部，若少于4个）
+    const finalIds = recommendedIds.slice(0, 4);
+    const recommendedProducts = productsData.filter(p => finalIds.includes(p.id));
+const resultsTitle = document.querySelector('.skin-test-results .results-title');
+if (resultsTitle) {
+    resultsTitle.textContent = t('skintest.resultsTitle');
+}
+    renderRecommendations(recommendedProducts);
+    currentRecommendedProducts = recommendedProducts; // 保存当前推荐的产品ID列表
+}
+
+function renderRecommendations(products) {
+    const container = document.getElementById('recommendGrid');
+    const resultsSection = document.getElementById('skinTestResults');
+    if (!container) return;
+
+    if (products.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:rgba(26,46,42,0.4);">${t('skintest.noResult')}</p >`;
+        resultsSection.style.display = 'block';
+        return;
+    }
+
+    let html = '';
+    products.forEach(p => {
+    const productIndex = productsData.indexOf(p);
+    html += `
+        <div class="product-card" data-category="${p.category}" data-index="${productIndex}" onclick="openModal(${productIndex})">
+            <div class="product-image-placeholder">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius:12px;" />
+            </div>
+            <span class="tag">${t('category.' + p.category) || p.category}</span>
+            <h4>${p.name}<br><span style="font-size:12px; font-weight:400; color:rgba(26,46,42,0.4);">${p.name_en || ''}</span></h4>
+            <div class="price">¥${p.price.toFixed(2)}</div>
+            <button class="btn-add" onclick="event.stopPropagation(); addToCart('${p.name}', ${p.price}, '${p.image}')">${t('product.add')}</button>
+        </div>
+    `;
+});
+    container.innerHTML = html;
+    resultsSection.style.display = 'block';
+}
+        // ============================================================
+        //  弹窗控制
+        // ============================================================
+        // 记录当前打开的是第几个产品（用于规格切换）
+let currentModalIndex = -1;
+// 记录当前选中的规格索引（默认0）
+let currentSpecIndex = 0;
+
+function openModal(index) {
+    const p = productsData[index];
+    if (!p) return;
+    currentModalIndex = index;
+
+    // 兼容旧数据：如果没有 specs，自动构造一个
+    if (!p.specs || p.specs.length === 0) {
+        const oldPrice = p.price || 0;
+        const oldSpec = (p.spec && p.spec[0]) || '标准装';
+        p.specs = [{ label: oldSpec, price: oldPrice }];
+    }
+
+    // 默认选中第一个规格
+    currentSpecIndex = 0;
+
+    // 1. 填充基础信息
+    const modalImage = document.getElementById('modalImage');
+    modalImage.innerHTML = `<img src="${p.image}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" />`;
+    // 产品名（品牌名保留中文，不翻译）
+    let displayName = p.name;
+    document.getElementById('modalName').innerHTML = `${p.name}<br><span style="font-size:14px; font-weight:400; color:rgba(26,46,42,0.35);">${p.name_en || ''}</span>`;
+
+// 副标题（根据语言切换）
+let displaySub = p.sub;
+if (currentLang === 'en') {
+    const subMap = {
+        '热带椰油精粹 · 润泽修护肌肤': 'Tropical Coconut Essence · Nourish & Repair Skin',
+        '深层滋润 · 锁水保湿': 'Deep Moisturizing · Lock-in Hydration',
+        '柔嫩双手 · 持久滋润': 'Softens Hands · Long-lasting Moisture',
+        '温和洁净 · 水润不紧绷': 'Gentle Cleansing · Hydrating & Non-tightening',
+        '深度补水 · 焕活肌肤': 'Deep Hydration · Revitalize Skin',
+        '清透防晒 · 水感不油腻': 'Light Sunscreen · Watery & Non-greasy',
+        '舒缓修护 · 随时补水': 'Soothing Repair · Anytime Hydration',
+        '滋润双唇 · 自然光泽': 'Moisturizes Lips · Natural Shine',
+        '热带风情 · 清新自然': 'Tropical Vibe · Fresh & Natural',
+        '一包出行 · 全面呵护': 'One Pack · Full Care',
+        '舒缓放松 · 滋养肌肤': 'Relaxing & Nourishing Skin'
+    };
+    displaySub = subMap[p.sub] || p.sub;
+}
+document.getElementById('modalSub').textContent = displaySub;
+
+    // 2. 渲染规格按钮（核心新增部分）
+    const specContainer = document.getElementById('specButtons');
+    specContainer.innerHTML = ''; // 清空
+   p.specs.forEach((spec, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'spec-btn' + (idx === 0 ? ' active' : '');
+    let label = spec.label;
+    if (currentLang === 'en') {
+        if (label === '5片装') label = '5 Sheets';
+        // 新增旅行套装规格翻译
+        if (label === '3件套') label = '3-Piece Set';
+        if (label === '5件套') label = '5-Piece Set';
+        if (label === '7件套') label = '7-Piece Set';
+    }
+    btn.textContent = label;
+    btn.dataset.index = idx;
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        selectSpec(idx);
+    });
+    specContainer.appendChild(btn);
+});
+    // 3. 更新价格（根据第一个规格）
+    updateSpecDisplay();
+
+// ===== 标签（根据语言切换） =====
+const tagsContainer = document.getElementById('modalTags');
+let tags = p.tags;
+if (currentLang === 'en') {
+    const tagMap = {
+        '天然椰油': 'Natural Coconut Oil',
+        '清润不腻': 'Light & Non-greasy',
+        '滋润养护': 'Moisturizing & Nourishing',
+        '深层滋润': 'Deep Moisturizing',
+        '锁水': 'Lock-in Moisture',
+        '保湿': 'Hydrating',
+        '柔嫩双手': 'Softens Hands',
+        '持久滋润': 'Long-lasting Moisture',
+        '清香': 'Light Fragrance',
+        '温和洁净': 'Gentle Cleansing',
+        '水润': 'Hydrating',
+        '不紧绷': 'Non-tightening',
+        '深度补水': 'Deep Hydration',
+        '焕活': 'Revitalizing',
+        '5片装': '5 Sheets',
+        '清透': 'Light & Clear',
+        '防晒': 'Sunscreen',
+        '水感不油腻': 'Watery & Non-greasy',
+        '舒缓修护': 'Soothing & Repairing',
+        '随时补水': 'Anytime Hydration',
+        '清爽': 'Refreshing',
+        '滋润双唇': 'Moisturizes Lips',
+        '自然光泽': 'Natural Shine',
+        '天然': 'Natural',
+        '热带风情': 'Tropical Vibe',
+        '清新自然': 'Fresh & Natural',
+        '持久香气': 'Long-lasting Fragrance',
+        '便携套装': 'Portable Set',
+        '全面呵护': 'Full Care',
+        '出行必备': 'Travel Essential',
+        '舒缓放松': 'Relaxing',
+        '滋养肌肤': 'Nourishing Skin',
+    };
+    tags = tags.map(t => tagMap[t] || t);
+}
+tagsContainer.innerHTML = tags.map(t => `<span class="tag-item">${t}</span>`).join('');
+
+// ===== 成分（根据语言切换） =====
+const ingContainer = document.getElementById('modalIngredients');
+let ingredients = p.ingredients;
+if (currentLang === 'en') {
+    const ingMap = {
+        '椰子油': 'Coconut Oil',
+        '甘油': 'Glycerin',
+        '矿油': 'Mineral Oil',
+        '丙二醇': 'Propylene Glycol',
+        '月桂醇聚醚-7': 'Laureth-7',
+        '乳木果油': 'Shea Butter',
+        '维生素E': 'Vitamin E',
+        '氨基酸表活': 'Amino Acid Surfactant',
+        '玻尿酸': 'Hyaluronic Acid',
+        '海藻糖': 'Trehalose',
+        '物理防晒剂': 'Physical Sunscreen',
+        '温泉矿物': 'Thermal Minerals',
+        '蜂蜡': 'Beeswax',
+        '椰子香调': 'Coconut Note',
+        '柑橘': 'Citrus',
+        '檀香': 'Sandalwood',
+        '尿囊素': 'Allantoin',
+        '荷荷巴油': 'Jojoba Oil',
+        '薰衣草精油': 'Lavender Essential Oil'
+    };
+    ingredients = ingredients.map(i => ingMap[i] || i);
+}
+ingContainer.innerHTML = ingredients.map(i => `<span class="ing-tag">${i}</span>`).join('');
+
+// ===== 详情描述（根据语言切换） =====
+const detailContainer = document.getElementById('modalDetail');
+if (currentLang === 'en') {
+    const detailMap = {
+        '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气': 'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance',
+        '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。': 'Infused with Hainan virgin coconut oil essence, deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.',
+        '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。': 'Coconut oil essence and natural plant extracts gently care for hands, improve dryness and roughness, long-lasting moisture without greasiness.',
+        '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。': 'Coconut oil essence gently cleanses facial impurities, leaving skin hydrated and non-tightening, suitable for all skin types.',
+        '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。': 'Coconut oil and hyaluronic acid double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.',
+        '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。': 'Combines coconut oil essence with sunscreen factors, light and watery non-greasy, effectively protects against UVA/UVB.',
+        '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。': 'Coconut oil essence combined with thermal minerals soothes and repairs skin, anytime hydration, refreshing non-sticky.',
+        '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。': 'Natural coconut oil moisturizes lips, improves chapped and peeling lips, gives lips a natural healthy shine.',
+        '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。': 'Inspired by Hainan coconut fragrance, blending tropical florals and woody notes, creating a fresh and natural island vibe.',
+        '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。': 'Selected coconut skincare travel set, one pack for travel, full care for your skin on the go.',
+        '椰油精粹与天然植物精油融合，深层滋养肌肤，舒缓放松身心。': 'Coconut oil essence blended with natural plant essential oils, deeply nourishes skin, soothes and relaxes body and mind.'
+    };
+    detailContainer.textContent = detailMap[p.detail] || p.detail;
+} else {
+    detailContainer.textContent = p.detail;
+}
+    // 7. 绑定“立即购买”按钮
+    document.getElementById('modalBuyBtn').onclick = function() {
+    const selectedSpec = p.specs[currentSpecIndex];
+    const fullName = p.name + '（' + selectedSpec.label + '）';
+    // 使用规格图片，若没有则用产品主图
+    const specImage = selectedSpec.image || p.image;
+    addToCart(fullName, selectedSpec.price, specImage);
+    closeModal();
+};
+
+    // 8. 打开弹窗
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+// 切换规格
+function selectSpec(index) {
+    const p = productsData[currentModalIndex];
+    if (!p || !p.specs) return;
+    currentSpecIndex = index;
+
+    // 更新按钮的激活样式（高亮当前选中的规格）
+    const btns = document.querySelectorAll('.spec-btn');
+    btns.forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+    });
+
+    // 更新价格显示
+    updateSpecDisplay();
+}
+
+// 更新弹窗中的价格
+function updateSpecDisplay() {
+    const p = productsData[currentModalIndex];
+    if (!p || !p.specs) return;
+    const spec = p.specs[currentSpecIndex];
+
+    // 更新价格
+    document.getElementById('modalPrice').textContent = '¥' + spec.price.toFixed(2);
+
+    // 更新弹窗图片
+    const modalImage = document.getElementById('modalImage');
+    const imgSrc = spec.image || p.image;
+    modalImage.innerHTML = `<img src="${imgSrc}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover; border-radius:16px;" />`;
+}
+        // 如果你用的是 <img> 标签，可以这样：
+        // imageEl.innerHTML = `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" />`;
+    
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ESC 键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============================================================
+        //  轮播控制
+        // ============================================================
+        const carousels = {
+            hero: {
+                track: document.getElementById('heroTrack'),
+                dots: document.getElementById('heroDots'),
+                current: 0,
+                total: 0
+            },
+            ingredient: {
+                track: document.getElementById('ingredientTrack'),
+                dots: document.getElementById('ingredientDots'),
+                current: 0,
+                total: 0
+            }
+        };
+
+        function initCarousel(name) {
+            const c = carousels[name];
+            if (!c || !c.track) return;
+            const slides = c.track.querySelectorAll('.carousel-slide');
+            c.total = slides.length;
+            if (c.total === 0) return;
+            if (c.dots) {
+                c.dots.innerHTML = '';
+                for (let i = 0; i < c.total; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'dot' + (i === 0 ? ' active' : '');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', () => goToSlide(name, i));
+                    c.dots.appendChild(dot);
+                }
+            }
+            c.current = 0;
+            updateCarousel(name);
+        }
+
+        function updateCarousel(name) {
+            const c = carousels[name];
+            if (!c || !c.track) return;
+            const slides = c.track.querySelectorAll('.carousel-slide');
+            if (slides.length === 0) return;
+            const width = slides[0].clientWidth || slides[0].getBoundingClientRect().width || 0;
+            if (width === 0) {
+                c.track.style.transform = 'translateX(-' + (c.current * 100) + '%)';
+            } else {
+                c.track.style.transform = 'translateX(-' + (c.current * width) + 'px)';
+            }
+            if (c.dots) {
+                const dots = c.dots.querySelectorAll('.dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === c.current);
+                });
+            }
+        }
+
+        function goToSlide(name, index) {
+            const c = carousels[name];
+            if (!c) return;
+            if (index < 0) index = c.total - 1;
+            if (index >= c.total) index = 0;
+            c.current = index;
+            updateCarousel(name);
+        }
+
+        function changeSlide(name, delta) {
+            const c = carousels[name];
+            if (!c) return;
+            goToSlide(name, c.current + delta);
+        }
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                Object.keys(carousels).forEach(name => updateCarousel(name));
+            }, 150);
+        });
+
+        // ============================================================
+        //  产品分类筛选
+        // ============================================================
+        const categoryBtns = document.querySelectorAll('.cat-btn');
+        let noProductMsgEl = document.getElementById('noProductMsg');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.dataset.category;
+                const cards = document.querySelectorAll('.product-card');
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const cardCat = card.dataset.category;
+                    if (category === 'all' || cardCat === category) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                // 重新获取空状态元素（因为卡片是动态渲染的）
+                noProductMsgEl = document.getElementById('noProductMsg');
+                if (noProductMsgEl) {
+                    if (visibleCount === 0) {
+                        noProductMsgEl.classList.add('show');
+                    } else {
+                        noProductMsgEl.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // ============================================================
+        //  数据滚动增长动画
+        // ============================================================
+let dataAnimationTriggered = false;
+
+function animateNumbers() {
+    if (dataAnimationTriggered) return;
+    dataAnimationTriggered = true;
+
+    const numberEls = document.querySelectorAll('#dataGrid .number');
+    const duration = 1600; // 动画时长（毫秒）
+    const startTime = performance.now();
+
+    // 收集所有数字的目标值
+    const items = [];
+    numberEls.forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        items.push({
+            el: el,
+            target: target,
+            suffix: suffix,
+            current: 0
+        });
+    });
+
+    // 缓动函数：先快后慢
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    // 主循环：所有数字基于同一个进度同步更新
+    function updateNumbers() {
+        const now = performance.now();
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutCubic(progress);
+
+        // 同步更新所有数字
+        let allAtTarget = true;
+        items.forEach(item => {
+            const newValue = Math.round(easedProgress * item.target);
+            if (newValue !== item.current) {
+                item.current = newValue;
+            }
+            // 确保最终显示的是精确目标值
+            const displayValue = progress >= 1 ? item.target : item.current;
+            item.el.textContent = displayValue + item.suffix;
+            if (displayValue !== item.target) {
+                allAtTarget = false;
+            }
+        });
+
+        // 动画进行中，继续下一帧
+        if (progress < 1) {
+            requestAnimationFrame(updateNumbers);
+        } else {
+            // ===== 动画完成：同步触发脉冲 =====
+            items.forEach(item => {
+                // 确保显示最终值（含后缀）
+                item.el.textContent = item.target + item.suffix;
+                // 触发同步脉冲动画
+                item.el.classList.remove('pulse');
+                // 强制回流以重启动画
+                void item.el.offsetWidth;
+                item.el.classList.add('pulse');
+            });
+        }
+    }
+
+    // 启动动画
+    requestAnimationFrame(updateNumbers);
+}
+
+        const dataSection = document.querySelector('.brand-data');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(dataSection);
+                }
+            });
+        }, { threshold: 0.25 });
+
+        if (dataSection) {
+            observer.observe(dataSection);
+        }
+
+        // ============================================================
+        //  购物车逻辑
+        // ============================================================
+        // 从 localStorage 读取购物车数据（若不存在则初始化为空数组）
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let cartCount = 0;
+
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+        function addToCart(name, price, image) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.qty += 1;
+        // 如果已有商品，可以更新图片（一般不变，但若不同规格图片可能不同）
+        if (image && !existing.image) existing.image = image;
+    } else {
+        // 若无图片，给一个默认占位符
+        const fallbackImage = image || '默认图路径或空字符串';
+        cart.push({ name, price, qty: 1, image: fallbackImage });
+    }
+    
+    updateCartUI();
+    saveCart();
+    showToast('toast.added');
+}
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItems');
+            const footer = document.getElementById('cartFooter');
+            const totalEl = document.getElementById('cartTotal');
+            const badge = document.getElementById('cartCount');
+
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color:rgba(26,46,42,0.3);text-align:center;padding:40px 0;">${t('cart.empty')}</p >`;
+                footer.style.display = 'none';
+            } else {
+                let html = '';
+                cart.forEach((item, index) => {
+                    const subtotal = item.price * item.qty;
+                    total += subtotal;
+                    count += item.qty;
+                    // 使用 item.image，若不存在则用占位图
+const itemImage = item.image || '占位图路径';
+html += `
+    <div class="cart-item">
+        <div class="thumb-placeholder">
+            <img src="${itemImage}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+        </div>
+        <div class="info">
+            <h5>${item.name}</h5>
+            <div class="price">¥${item.price.toFixed(2)}</div>
+            <div class="qty">
+                <button onclick="changeQty(${index}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeQty(${index}, 1)">+</button>
+                <button onclick="removeItem(${index})" style="margin-left:8px;background:none;border:none;color:rgba(26,46,42,0.2);cursor:pointer;">✕</button>
+            </div>
+        </div>
+    </div>
+`;
+                });
+                container.innerHTML = html;
+                footer.style.display = 'block';
+                totalEl.textContent = '¥' + total.toFixed(2);
+            }
+
+            cartCount = count;
+            badge.textContent = count;
+        }
+
+        function changeQty(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+            saveCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            saveCart();
+        }
+
+        function toggleCart() {
+            const panel = document.getElementById('cartPanel');
+            const backdrop = document.getElementById('cartBackdrop');
+            panel.classList.toggle('open');
+            backdrop.classList.toggle('open');
+        }
+
+        function checkout() {
+    if (cart.length === 0) {
+        showToast('cart.emptyMsg');
+        return;
+    }
+    // 模拟结算流程
+    showToast('toast.orderSubmitted');
+    // 清空购物车
+    cart = [];
+    updateCartUI();
+    saveCart();
+    // （可选）自动关闭购物车侧栏
+    // toggleCart();
+}
+// 一键清空购物车
+function clearCart() {
+    if (cart.length === 0) {
+        showToast('cart.emptyMsg');
+        return;
+    }
+    if (confirm(t('cart.clearConfirm'))) {
+        cart = [];
+        updateCartUI();
+        saveCart();
+        showToast('cart.cleared');
+    }
+}
+        function buyFromModal() {
+            // 由 openModal 中绑定具体产品
+        }
+
+        // ============================================================
+        //  Toast
+        // ============================================================
+        let toastTimer;
+
+        function showToast(msgKey, fallback) {
+            const el = document.getElementById('toast');
+            const trans = t(msgKey);
+            el.textContent = trans || fallback || msgKey;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 2500);
+        }
+
+// ============================================================
+// AI 客服功能
+// ============================================================
+let chatOpen = false;
+let chatUnread = 0;
+
+function toggleChat() {
+    const windowEl = document.getElementById('chatWindow');
+    chatOpen = !chatOpen;
+    windowEl.classList.toggle('open', chatOpen);
+    if (chatOpen) {
+        // 打开时清除未读标记
+        chatUnread = 0;
+        updateChatBadge();
+        // 聚焦输入框
+        document.getElementById('chatInput').focus();
+        // 如果还没有消息，显示欢迎消息
+        const messages = document.getElementById('chatMessages');
+        if (messages.children.length === 0) {
+            addChatMessage('bot', t('chat.welcome'));
+        }
+    }
+}
+
+function updateChatBadge() {
+    const badge = document.getElementById('chatFabBadge');
+    if (chatUnread > 0 && !chatOpen) {
+        badge.style.display = 'flex';
+        badge.textContent = chatUnread;
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function addChatMessage(type, text) {
+    const container = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'chat-message ' + type;
+    msgDiv.textContent = text;
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    // 添加用户消息
+    addChatMessage('user', text);
+    input.value = '';
+
+    // 模拟延迟后回复
+    setTimeout(() => {
+        const reply = getChatReply(text);
+        addChatMessage('bot', reply);
+    }, 500);
+}
+
+function getChatReply(userText) {
+    const lower = userText.toLowerCase();
+    let matched = false;
+    let reply = currentLang === 'en' ? defaultReply.en : defaultReply.zh;
+
+    for (const rule of chatRules) {
+        if (rule.keywords.some(kw => lower.includes(kw.toLowerCase()))) {
+            reply = currentLang === 'en' ? rule.reply_en : rule.reply_zh;
+            matched = true;
+            break;
+        }
+    }
+
+    // 未匹配时使用默认回复
+    if (!matched) {
+        reply = currentLang === 'en' ? defaultReply.en : defaultReply.zh;
+    }
+
+    return reply;
+}
+        // ============================================================
+//  评论系统
+// ============================================================
+// 初始化示例评论（可自行增删）
+let reviews = JSON.parse(localStorage.getItem('reviews')) || [
+    {
+        name: '椰林小鹿',
+        stars: 5,
+        content: '用了海南椰油膏，皮肤真的变得超级滋润！海岛的味道太治愈了，已经回购三次。',
+        date: '2026-08-08'
+    },
+    {
+        name: 'Ashley',
+        stars: 4,
+        content: 'The hand cream is very refreshing and not greasy. The coconut scent is very natural. However, the delivery speed could be a bit faster；）',
+        date: '2026-08-05'
+    },
+    {
+        name: 'Coco',
+        stars: 5,
+        content: 'Sostenete questo marchio locale di Hainan! Il detergente a base di olio di cocco è delicato e non tira la pelle, migliore di molti prodotti di grandi marche che ho provato!',
+        date: '2026-08-02'
+    }
+];
+function saveReviews() {
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+}
+// 渲染评论
+function renderReviews() {
+    const container = document.getElementById('reviewList');
+    if (!container) return;
+
+    if (reviews.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:rgba(26,46,42,0.3);padding:20px 0;">${t('review.placeholder')}</p >`;
+        return;
+    }
+
+    const starsMap = {
+        5: '⭐⭐⭐⭐⭐',
+        4: '⭐⭐⭐⭐',
+        3: '⭐⭐⭐',
+        2: '⭐⭐',
+        1: '⭐'
+    };
+
+    let html = '';
+    const sorted = [...reviews].sort((a, b) => new Date(b.date) - new Date(a.date));
+    sorted.forEach(r => {
+        html += `
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-name">${escapeHtml(r.name)}</span>
+                    <span class="review-stars">${starsMap[r.stars] || '⭐⭐⭐⭐⭐'}</span>
+                    <span class="review-date">${r.date}</span>
+                </div>
+                <div class="review-content">${escapeHtml(r.content)}</div>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+// 简单的防XSS转义
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// 提交评论
+function handleReviewSubmit(e) {
+    e.preventDefault();
+    const nameInput = document.getElementById('reviewName');
+    const ratingSelect = document.getElementById('reviewRating');
+    const contentInput = document.getElementById('reviewContent');
+
+    const name = nameInput.value.trim();
+    const rating = parseInt(ratingSelect.value, 10);
+    const content = contentInput.value.trim();
+
+    if (!name || !content) {
+        alert('请填写昵称和评价内容');
+        return;
+    }
+
+    const today = new Date();
+    const dateStr = today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' +
+        String(today.getDate()).padStart(2, '0');
+
+    reviews.push({
+        name: name,
+        stars: rating,
+        content: content,
+        date: dateStr
+    });
+
+    renderReviews();
+    saveReviews();
+    // 清空表单
+    nameInput.value = '';
+    contentInput.value = '';
+    ratingSelect.value = '5';
+    showToast('toast.review');
+}
+
+// 绑定表单提交事件
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('reviewForm');
+    if (form) {
+        form.addEventListener('submit', handleReviewSubmit);
+    }
+    renderReviews();
+});
+        // ============================================================
+        //  初始化
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initCarousel('hero');
+            initCarousel('ingredient');
+            updateCartUI();
+
+            // 确保空状态初始隐藏
+            noProductMsgEl = document.getElementById('noProductMsg');
+            if (noProductMsgEl) noProductMsgEl.classList.remove('show');
+        
+            //应用语言设置
+            applyLanguage();
+            // ===== 绑定 AI 客服快捷问题和输入事件 =====
+            bindChatQuickEvents();
+
+document.getElementById('chatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChatMessage();
+    }
+});
+            renderSkinTestQuestions();
+            checkSkinTestReady(); // 初始时按钮禁用
+        });
+        // 暴露全局函数
+        window.changeSlide = changeSlide;
+        window.goToSlide = goToSlide;
+        window.addToCart = addToCart;
+        window.changeQty = changeQty;
+        window.removeItem = removeItem;
+        window.toggleCart = toggleCart;
+        window.checkout = checkout;
+        window.showToast = showToast;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.buyFromModal = buyFromModal;
+        // ============================================================
+//  语言切换
+// ============================================================
+let isLangSwitching = false;
+
+function toggleLanguage() {
+    currentLang = currentLang === 'zh' ? 'en' : 'zh';
+    localStorage.setItem('lang', currentLang);
+    applyLanguage();
+}
+
+function applyLanguage() {
+    // 更新按钮文字
+    console.log('被执行了');
+    const toggleBtn = document.getElementById('langToggle');
+    if (toggleBtn) {
+        toggleBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
+    }
+
+    // 1. 更新所有带 data-i18n 属性的静态元素
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        const trans = t(key);
+        if (trans) {
+            // 如果是 input/textarea，更新 placeholder
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = trans;
+            } else {
+                el.textContent = trans;
+            }
+        }
+    });
+
+    // 2. 更新导航栏链接文字（除了购物车图标）
+    const navMap = {
+        '首页': 'nav.home',
+        '产品系列': 'nav.products',
+        '海岛原料': 'nav.ingredients',
+        '核心数据': 'nav.data',
+        '品牌故事': 'nav.brand',
+        '宣传视频': 'nav.video',
+        '用户评价': 'nav.reviews'
+    };
+    document.querySelectorAll('.nav-links a:not(.cart-icon)').forEach(a => {
+        const text = a.textContent.trim();
+        for (const [zh, key] of Object.entries(navMap)) {
+            if (text === zh || text === i18n[key]?.en) {
+                a.textContent = t(key);
+                break;
+            }
+        }
+    });
+
+    // 3. 更新 Hero 区按钮
+    const heroBtnMap = {
+        '探索系列': 'hero.btn.explore',
+        '海岛原料': 'hero.btn.ingredients',
+        '核心数据': 'hero.btn.data',
+        '品牌故事': 'hero.btn.brand',
+        '宣传视频': 'hero.btn.video',
+        '用户评价': 'hero.btn.reviews'
+    };
+    document.querySelectorAll('.hero-buttons a').forEach(a => {
+        const text = a.textContent.trim();
+        for (const [zh, key] of Object.entries(heroBtnMap)) {
+            if (text === zh || text === i18n[key]?.en) {
+                a.textContent = t(key);
+                break;
+            }
+        }
+    });
+
+    // 4. 更新 Hero 标题
+    const heroTitle = document.querySelector('.hero-text-under h1');
+    if (heroTitle) {
+        const html = heroTitle.innerHTML;
+        if (html.includes('海岛纯净<span class="highlight">椰油护肤</span>')) {
+            heroTitle.innerHTML = t('hero.title').replace('椰油护肤', '<span class="highlight">Coconut Skincare</span>');
+        } else if (html.includes('Island Pure <span class="highlight">Coconut Skincare</span>')) {
+            heroTitle.innerHTML = t('hero.title').replace('Coconut Skincare', '<span class="highlight">Coconut Skincare</span>');
+        } else {
+            heroTitle.innerHTML = t('hero.title');
+        }
+    }
+    document.querySelector('.hero-text-under p').textContent = t('hero.sub');
+
+    // 5. 更新板块标题
+    const sectionMap = {
+        '全部商品': 'section.products.title',
+        '热带滋养护肤系列 · 天然椰油精粹': 'section.products.sub',
+        '海岛原料': 'section.ingredients.title',
+        '来自海南椰林的自然滋养 · 纯净无添加': 'section.ingredients.sub',
+        '品牌核心数据': 'section.data.title',
+        '源自海南海岛 · 用数据见证成长': 'section.data.sub',
+        '品牌故事': 'section.brand.title',
+        '品牌宣传视频': 'section.video.title',
+        '用AI镜头记录海南椰油膏的出海故事': 'section.video.sub',
+        '用户评价': 'section.reviews.title',
+        '来自全球海岛护肤爱好者的真实反馈': 'section.reviews.sub',
+        '联系我们': 'section.contact.title',
+        '海南 · 海口 · 江东新区 · 椰油护肤品牌中心': 'section.contact.sub'
+    };
+    document.querySelectorAll('.section-title h2, .section-title p').forEach(el => {
+        const text = el.textContent.trim();
+        for (const [zh, key] of Object.entries(sectionMap)) {
+            if (text === zh || text === i18n[key]?.en) {
+                el.textContent = t(key);
+                break;
+            }
+        }
+    });
+
+    // 6. 更新分类按钮
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        const cat = btn.dataset.category;
+        if (cat === 'all') {
+            btn.textContent = t('category.all');
+        } else {
+            btn.textContent = t('category.' + cat) || cat;
+        }
+    });
+
+    // 7. 重新渲染产品列表（因为产品卡片有翻译内容）
+    renderProducts();
+
+    // 8. 重新渲染评论
+    renderReviews();
+
+    // 10. 更新购物车侧栏的固定文字
+    const cartHeader = document.querySelector('.cart-overlay .cart-header h3');
+    if (cartHeader) {
+        cartHeader.textContent = '🛒 ' + t('nav.cart');
+    }
+    const totalLabel = document.querySelector('.cart-total span:first-child');
+    if (totalLabel) {
+        totalLabel.textContent = t('cart.total');
+    }
+    const checkoutBtn = document.querySelector('.btn-checkout');
+    if (checkoutBtn) {
+        checkoutBtn.textContent = t('cart.checkout');
+    }
+    const clearBtn = document.querySelector('.btn-clear');
+    if (clearBtn) {
+        clearBtn.textContent = t('cart.clear');
+    }
+// 9. 更新购物车
+    updateCartUI();
+// ============================================================
+//  新增：产品详情弹窗文字切换
+// ============================================================
+
+// 1. 更新弹窗中的“产品详情”标题
+const detailTitle = document.querySelector('.modal-detail-title:first-of-type');
+if (detailTitle) {
+    if (currentLang === 'en') {
+        detailTitle.textContent = 'Product Details';
+    } else {
+        detailTitle.textContent = '产品详情';
+    }
+}
+
+// 2. 更新弹窗中的“核心成分”标题
+const ingredientTitles = document.querySelectorAll('.modal-detail-title');
+if (ingredientTitles.length >= 2) {
+    const ingredientTitle = ingredientTitles[1];
+    if (currentLang === 'en') {
+        ingredientTitle.textContent = 'Key Ingredients';
+    } else {
+        ingredientTitle.textContent = '核心成分';
+    }
+}
+
+// 3. 更新弹窗中的“规格”标签
+const specLabel = document.querySelector('.modal-spec-selector .spec-label');
+if (specLabel) {
+    if (currentLang === 'en') {
+        specLabel.textContent = 'Size: ';
+    } else {
+        specLabel.textContent = '规格：';
+    }
+}
+
+// 4. 更新弹窗中的“立即购买”按钮
+const buyBtn = document.getElementById('modalBuyBtn');
+if (buyBtn) {
+    if (currentLang === 'en') {
+        buyBtn.textContent = 'Buy Now';
+    } else {
+        buyBtn.textContent = '立即购买';
+    }
+}
+
+// 5. 更新弹窗中的规格按钮（如果弹窗已打开）
+const specBtns = document.querySelectorAll('.spec-btn');
+if (specBtns.length > 0 && currentModalIndex >= 0) {
+    const p = productsData[currentModalIndex];
+    if (p && p.specs) {
+        specBtns.forEach((btn, idx) => {
+            if (p.specs[idx]) {
+                let label = p.specs[idx].label;
+                if (currentLang === 'en') {
+                    if (label === '5片装') label = '5 Sheets';
+                    if (label === '3件套') label = '3-Piece Set';
+                    if (label === '5件套') label = '5-Piece Set';
+                    if (label === '7件套') label = '7-Piece Set';
+                }
+                btn.textContent = label;
+            }
+        });
+    }
+}
+
+// 6. 更新弹窗中的标签（tags）
+const modalTags = document.getElementById('modalTags');
+if (modalTags && currentModalIndex >= 0) {
+    const p = productsData[currentModalIndex];
+    if (p && p.tags) {
+        // 如果是英文模式，翻译标签（这里可以自定义翻译映射）
+        let tags = p.tags;
+        if (currentLang === 'en') {
+            const tagMap = {
+                '天然椰油': 'Natural Coconut Oil',
+                '润': 'Moisturizing',
+                '清润不腻': 'Light & Non-greasy',
+                '润养': 'Nourishing',
+                '深层滋润': 'Deep Moisturizing',
+                '锁水': 'Lock-in Moisture',
+                '保湿': 'Hydrating',
+                '柔嫩双手': 'Softens Hands',
+                '持久滋润': 'Long-lasting Moisture',
+                '清香': 'Light Fragrance',
+                '温和洁净': 'Gentle Cleansing',
+                '水润': 'Hydrating',
+                '不紧绷': 'Non-tightening',
+                '深度补水': 'Deep Hydration',
+                '焕活': 'Revitalizing',
+                '5片装': '5 Sheets',
+                '清透': 'Light & Clear',
+                '防晒': 'Sunscreen',
+                '水感不油腻': 'Watery & Non-greasy',
+                '舒缓修护': 'Soothing & Repairing',
+                '随时补水': 'Anytime Hydration',
+                '清爽': 'Refreshing',
+                '滋润双唇': 'Moisturizes Lips',
+                '自然光泽': 'Natural Shine',
+                '天然': 'Natural',
+                '热带风情': 'Tropical Vibe',
+                '清新自然': 'Fresh & Natural',
+                '持久': 'Long-lasting',
+                '便携套装': 'Portable Set',
+                '全面呵护': 'Full Care',
+                '出行必备': 'Travel Essential'
+            };
+            tags = tags.map(t => tagMap[t] || t);
+        }
+        modalTags.innerHTML = tags.map(t =>
+            `<span class="tag-item">${t}</span>`
+        ).join('');
+    }
+}
+
+// 7. 更新弹窗中的核心成分
+const modalIngredients = document.getElementById('modalIngredients');
+if (modalIngredients && currentModalIndex >= 0) {
+    const p = productsData[currentModalIndex];
+    if (p && p.ingredients) {
+        // 成分通常保持原名（如椰子油 = Coconut Oil），可选择性翻译
+        let ingredients = p.ingredients;
+        if (currentLang === 'en') {
+            const ingMap = {
+                '椰子油': 'Coconut Oil',
+                '甘油': 'Glycerin',
+                '矿油': 'Mineral Oil',
+                '丙二醇': 'Propylene Glycol',
+                '月桂醇聚醚-7': 'Laureth-7',
+                '乳木果油': 'Shea Butter',
+                '维生素E': 'Vitamin E',
+                '氨基酸表活': 'Amino Acid Surfactant',
+                '玻尿酸': 'Hyaluronic Acid',
+                '海藻糖': 'Trehalose',
+                '物理防晒剂': 'Physical Sunscreen',
+                '温泉矿物': 'Thermal Minerals',
+                '蜂蜡': 'Beeswax',
+                '椰子香调': 'Coconut Note',
+                '柑橘': 'Citrus',
+                '檀香': 'Sandalwood',
+                '尿囊素': 'Allantoin'
+            };
+            ingredients = ingredients.map(i => ingMap[i] || i);
+        }
+        modalIngredients.innerHTML = ingredients.map(i =>
+            `<span class="ing-tag">${i}</span>`
+        ).join('');
+    }
+}
+
+// ===== 8. 更新弹窗中的产品详情描述（强制刷新） =====
+const modalDetail = document.getElementById('modalDetail');
+if (modalDetail && currentModalIndex >= 0) {
+    const p = productsData[currentModalIndex];
+    if (p && p.detail) {
+        // 定义翻译映射表
+        const detailMap = {
+            '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气': 'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance',
+            '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。': 'Infused with Hainan virgin coconut oil essence, deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.',
+            '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。': 'Coconut oil essence and natural plant extracts gently care for hands, improve dryness and roughness, long-lasting moisture without greasiness.',
+            '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。': 'Coconut oil essence gently cleanses facial impurities, leaving skin hydrated and non-tightening, suitable for all skin types.',
+            '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。': 'Coconut oil and hyaluronic acid double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.',
+            '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。': 'Combines coconut oil essence with sunscreen factors, light and watery non-greasy, effectively protects against UVA/UVB.',
+            '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。': 'Coconut oil essence combined with thermal minerals soothes and repairs skin, anytime hydration, refreshing non-sticky.',
+            '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。': 'Natural coconut oil moisturizes lips, improves chapped and peeling lips, gives lips a natural healthy shine.',
+            '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。': 'Inspired by Hainan coconut fragrance, blending tropical florals and woody notes, creating a fresh and natural island vibe.',
+            '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。': 'Selected coconut skincare travel set, one pack for travel, full care for your skin on the go.'
+        };
+        
+        if (currentLang === 'en') {
+            // 尝试从映射表获取翻译
+            let translated = detailMap[p.detail] || p.detail;
+            // 如果翻译结果还是中文（即没匹配到），尝试用关键词匹配
+            if (translated === p.detail && p.detail.includes('椰油精粹滋养')) {
+                translated = 'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance';
+            } else if (translated === p.detail && p.detail.includes('深层滋润')) {
+                translated = 'Deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.';
+            } else if (translated === p.detail && p.detail.includes('温和呵护')) {
+                translated = 'Gently cares for hands, improves dryness and roughness, long-lasting moisture without greasiness.';
+            } else if (translated === p.detail && p.detail.includes('温和洁净')) {
+                translated = 'Gently cleanses facial impurities, leaving skin hydrated and non-tightening.';
+            } else if (translated === p.detail && p.detail.includes('双重保湿')) {
+                translated = 'Double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.';
+            } else if (translated === p.detail && p.detail.includes('防晒')) {
+                translated = 'Light and watery non-greasy, effectively protects against UVA/UVB.';
+            } else if (translated === p.detail && p.detail.includes('舒缓修护')) {
+                translated = 'Soothes and repairs skin, anytime hydration, refreshing non-sticky.';
+            } else if (translated === p.detail && p.detail.includes('滋润双唇')) {
+                translated = 'Moisturizes lips, improves chapped lips, gives lips a natural healthy shine.';
+            } else if (translated === p.detail && p.detail.includes('椰香')) {
+                translated = 'Inspired by coconut fragrance, blending tropical florals and woody notes, fresh and natural.';
+            } else if (translated === p.detail && p.detail.includes('旅行')) {
+                translated = 'Selected coconut skincare travel set, full care for your skin on the go.';
+            }
+            modalDetail.textContent = translated;
+        } else {
+            // 中文模式：恢复中文
+            const reverseMap = {
+                'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance': '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气',
+                'Infused with Hainan virgin coconut oil essence, deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.': '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。',
+                'Coconut oil essence and natural plant extracts gently care for hands, improve dryness and roughness, long-lasting moisture without greasiness.': '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。',
+                'Coconut oil essence gently cleanses facial impurities, leaving skin hydrated and non-tightening.': '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。',
+                'Double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.': '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。',
+                'Light and watery non-greasy, effectively protects against UVA/UVB.': '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。',
+                'Soothes and repairs skin, anytime hydration, refreshing non-sticky.': '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。',
+                'Moisturizes lips, improves chapped lips, gives lips a natural healthy shine.': '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。',
+                'Inspired by coconut fragrance, blending tropical florals and woody notes, fresh and natural.': '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。',
+                'Selected coconut skincare travel set, full care for your skin on the go.': '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。'
+            };
+            // 如果当前内容是英文，恢复中文；否则保留原文
+            const currentText = modalDetail.textContent;
+            modalDetail.textContent = reverseMap[currentText] || p.detail;
+        }
+    }
+}
+
+
+// 更新海岛原料小标题（.sub）
+const subTitle = document.querySelector('.ingredient-text .sub');
+if (subTitle) {
+    if (currentLang === 'en') {
+        subTitle.textContent = '🌴 Tropical Coconut Care';
+    } else {
+        subTitle.textContent = '🌴 海南椰林 · 自然滋养';
+    }
+}
+// ===== 新增：更新海岛原料大标题（h3） =====
+const ingredientBigTitle = document.querySelector('.ingredient-text h3');
+if (ingredientBigTitle) {
+    if (currentLang === 'en') {
+        ingredientBigTitle.textContent = 'Tropical Nourishment from Hainan';
+    } else {
+        ingredientBigTitle.textContent = '来自海南的热带滋养';
+    }
+}
+
+    // 更新海岛原料板块正文
+    const ingredientPs = document.querySelectorAll('.ingredient-text p');
+    if (ingredientPs.length >= 2) {
+        if (currentLang === 'en') {
+            ingredientPs[0].textContent = 'Every drop of coconut oil comes from high-quality mature coconuts in the coconut groves of eastern Hainan. With abundant sunlight and rainfall, the coconut meat is rich in oil and nutrients. We insist on hand-picking and cold-pressing to maximize the retention of natural active ingredients like Vitamin E and lauric acid.';
+            ingredientPs[1].textContent = 'From coconut grove to factory, cold-chain transportation ensures freshness. We have established long-term partnerships with local Li ethnic farmers to protect traditional farming methods, so every bottle of coconut oil carries the sunshine and breeze of the island.';
+        } else {
+            ingredientPs[0].textContent = '每一滴椰油都源自海南岛东郊椰林的优质老椰子，日照充足，雨水丰沛，造就了椰肉的高含油量与丰富营养。我们坚持人工采摘、冷压初榨，最大限度保留椰子中的维生素E和月桂酸等天然活性成分。';
+            ingredientPs[1].textContent = '从椰林到工厂，全程冷链运输，确保原料新鲜度。与当地黎族农户建立长期合作，保护传统种植方式，让每一瓶椰油都带着海南的阳光与清风。';
+        }
+    }
+    // ===== 修复5：品牌故事标题 =====
+const storyTitle = document.querySelector('.story-text h3');
+if (storyTitle) {
+    if (currentLang === 'en') {
+        storyTitle.textContent = 'Brand Story';
+    } else {
+        storyTitle.textContent = '品牌故事';
+    }
+}
+// ===== 修复2：品牌核心数据板块的小标签 =====
+    const dataLabels = document.querySelectorAll('.data-item .label');
+    if (dataLabels.length >= 4) {
+        const labelMap = {
+            '出口国家': 'Export Countries',
+            '全球海岛护肤爱好者': 'Global Skincare Lovers',
+            '全系列护肤单品': 'Total Products',
+            '原料与渠道合作方': 'Partners & Suppliers'
+        };
+        dataLabels.forEach(el => {
+            const text = el.textContent.trim();
+            if (currentLang === 'en') {
+                if (text === '出口国家') el.textContent = 'Export Countries';
+                else if (text === '全球海岛护肤爱好者') el.textContent = 'Global Skincare Lovers';
+                else if (text === '全系列护肤单品') el.textContent = 'Total Products';
+                else if (text === '原料与渠道合作方') el.textContent = 'Partners & Suppliers';
+            } else {
+                if (text === 'Export Countries') el.textContent = '出口国家';
+                else if (text === 'Global Skincare Lovers') el.textContent = '全球海岛护肤爱好者';
+                else if (text === 'Total Products') el.textContent = '全系列护肤单品';
+                else if (text === 'Partners & Suppliers') el.textContent = '原料与渠道合作方';
+            }
+        });
+    }
+// ===== 更新横贯图片文字 =====
+const bannerTitle = document.querySelector('.banner-text h2');
+const bannerSub = document.querySelector('.banner-text p');
+if (bannerTitle) {
+    bannerTitle.textContent = t('banner.title');
+}
+if (bannerSub) {
+    bannerSub.textContent = t('banner.sub');
+}
+    // 11. 更新视频区文字
+    const videoCaption = document.querySelector('.video-caption');
+    if (videoCaption) {
+        const spans = videoCaption.querySelectorAll('span');
+        if (spans.length >= 2) {
+            spans[0].textContent = t('video.caption.ai');
+            spans[1].textContent = t('video.caption.story');
+        }
+    }
+
+    // 12. 更新品牌故事
+    const storyParagraphs = document.querySelectorAll('.story-text p');
+    if (storyParagraphs.length >= 3) {
+        storyParagraphs[0].textContent = t('brand.story.p1');
+        storyParagraphs[1].textContent = t('brand.story.p2');
+        storyParagraphs[2].textContent = t('brand.story.p3');
+    }
+
+    // 13. 更新联系我们
+    const contactItems = document.querySelectorAll('#contact .container > div p');
+    if (contactItems.length >= 3) {
+        // 邮箱
+        const emailText = contactItems[0].textContent;
+        if (emailText.includes('contact@')) {
+            contactItems[0].textContent = t('contact.email') + 'contact@hainancoconut.com';
+        }
+        // 电话
+        const phoneText = contactItems[1].textContent;
+        if (phoneText.includes('400-')) {
+            contactItems[1].textContent = t('contact.phone') + '400-888-XXXX';
+        }
+        // 地址
+        const addrText = contactItems[2].textContent;
+        if (addrText.includes('海南省')) {
+            contactItems[2].textContent = t('contact.address') + '海南省海口市美兰区江东大道 XXX 号';
+        }
+    }
+
+    // 14. 更新页脚
+    const footerBrand = document.querySelector('.footer .brand');
+    if (footerBrand) {
+        const html = footerBrand.innerHTML;
+        if (html.includes('海南<span>椰油</span>护肤')) {
+            footerBrand.innerHTML = t('footer.brand').replace('Coconut Skincare', '<span>Coconut</span> Skincare');
+        } else {
+            footerBrand.textContent = t('footer.brand');
+        }
+    }
+    const footerCopy = document.querySelector('.footer p');
+    if (footerCopy) {
+        footerCopy.textContent = t('footer.copyright');
+    }
+    
+// ===== 切换联系信息和页脚的中英文 =====
+document.querySelectorAll('.lang-zh, .lang-en').forEach(el => {
+    if (currentLang === 'en') {
+        if (el.classList.contains('lang-zh')) {
+            el.style.display = 'none';
+        } else if (el.classList.contains('lang-en')) {
+            el.style.display = 'inline';
+        }
+    } else {
+        if (el.classList.contains('lang-zh')) {
+            el.style.display = 'inline';
+        } else if (el.classList.contains('lang-en')) {
+            el.style.display = 'none';
+        }
+    }// ============================================================
+//  修复：地址翻译 + 页脚导航栏切换
+// ============================================================
+
+// 1. 修复地址（强制替换）
+const contactPs = document.querySelectorAll('#contact .container > div p');
+if (contactPs.length >= 3) {
+    // 地址是第3个（索引2）
+    const addressP = contactPs[2];
+    if (addressP) {
+        if (currentLang === 'en') {
+            addressP.innerHTML = '📍 Address: No. XXX, Jiangdong Avenue, Meilan District, Haikou, Hainan';
+        } else {
+            addressP.innerHTML = '📍 地址：海南省海口市美兰区江东大道 XXX 号';
+        }
+    }
+    // 邮箱（索引0）
+    if (contactPs[0]) {
+        if (currentLang === 'en') {
+            contactPs[0].innerHTML = '📧 Email: contact@hainancoconut.com';
+        } else {
+            contactPs[0].innerHTML = '📧 邮箱：contact@hainancoconut.com';
+        }
+    }
+    // 电话（索引1）
+    if (contactPs[1]) {
+        if (currentLang === 'en') {
+            contactPs[1].innerHTML = '📞 Hotline: 400-888-XXXX';
+        } else {
+            contactPs[1].innerHTML = '📞 客服热线：400-888-XXXX';
+        }
+    }
+}
+
+// 2. 页脚导航栏切换英文
+const footerLinks = document.querySelectorAll('.footer-links a');
+const footerNavMap = {
+    '首页': 'Home',
+    '产品系列': 'Products',
+    '海岛原料': 'Ingredients',
+    '核心数据': 'Data',
+    '品牌故事': 'Story',
+    '宣传视频': 'Video',
+    '用户评价': 'Reviews',
+    '联系我们': 'Contact Us'
+};
+footerLinks.forEach(a => {
+    const text = a.textContent.trim();
+    if (currentLang === 'en') {
+        if (footerNavMap[text]) {
+            a.textContent = footerNavMap[text];
+        }
+    } else {
+        // 中文模式：从英文恢复中文
+        for (const [zh, en] of Object.entries(footerNavMap)) {
+            if (text === en) {
+                a.textContent = zh;
+                break;
+            }
+        }
+    }
+});
+
+// 3. 页脚品牌名
+const footerBrand = document.querySelector('.footer .brand');
+if (footerBrand) {
+    if (currentLang === 'en') {
+        footerBrand.innerHTML = 'Hainan <span>Coconut</span> Skincare';
+    } else {
+        footerBrand.innerHTML = '海南<span>椰油</span>护肤';
+    }
+}
+
+// 4. 页脚版权
+const footerCopy = document.querySelector('.footer p');
+if (footerCopy) {
+    if (currentLang === 'en') {
+        footerCopy.textContent = '© 2026 Hainan Coconut Skincare · Pure Island, Natural Nourishment';
+    } else {
+        footerCopy.textContent = '© 2026 海南椰油护肤 · 海岛纯净，自然滋养';
+    }
+}
+});
+    // 15. 更新评论区表单
+    const formTitle = document.querySelector('.review-form h4');
+    if (formTitle) formTitle.textContent = t('review.form.title');
+    const nameLabel = document.querySelector('.review-form label[for="reviewName"]');
+    if (nameLabel) nameLabel.textContent = t('review.form.name');
+    const nameInput = document.getElementById('reviewName');
+    if (nameInput) nameInput.placeholder = t('review.form.namePlaceholder');
+    const ratingLabel = document.querySelector('.review-form label[for="reviewRating"]');
+    if (ratingLabel) ratingLabel.textContent = t('review.form.rating');
+    // 更新评分选项
+    const ratingSelect = document.getElementById('reviewRating');
+    if (ratingSelect) {
+        const options = ratingSelect.querySelectorAll('option');
+        const starMap = {
+            '⭐⭐⭐⭐⭐ 五星': 'review.stars.5',
+            '⭐⭐⭐⭐ 四星': 'review.stars.4',
+            '⭐⭐⭐ 三星': 'review.stars.3',
+            '⭐⭐ 二星': 'review.stars.2',
+            '⭐ 一星': 'review.stars.1'
+        };
+        options.forEach(opt => {
+            const text = opt.textContent.trim();
+            for (const [zh, key] of Object.entries(starMap)) {
+                if (text === zh || text === i18n[key]?.en) {
+                    opt.textContent = t(key);
+                    break;
+                }
+            }
+        });
+    }
+    const contentLabel = document.querySelector('.review-form label[for="reviewContent"]');
+    if (contentLabel) contentLabel.textContent = t('review.form.content');
+    const contentInput = document.getElementById('reviewContent');
+    if (contentInput) contentInput.placeholder = t('review.form.contentPlaceholder');
+    const submitBtn = document.querySelector('.review-form .btn-primary');
+    if (submitBtn) submitBtn.textContent = t('review.form.submit');
+
+    // 16. 更新空状态
+    const noMsg = document.getElementById('noProductMsg');
+    if (noMsg) {
+        noMsg.textContent = t('product.noProduct');
+    }
+
+    // 17. 更新 toast 文字（不影响已显示的toast，但后续调用的会使用新语言）
+    // 注意：toast 显示的内容是在调用 showToast 时传入的，需要确保调用时使用 t()
+ 
+// 如果弹窗当前是打开状态，强制刷新内容
+const modal = document.getElementById('productModal');
+if (modal && modal.classList.contains('open')) {
+    // 重新渲染弹窗内容
+    const p = productsData[currentModalIndex];
+    if (p) {
+        // 重新设置弹窗内容
+        document.getElementById('modalName').textContent = p.name;
+        document.getElementById('modalSub').textContent = p.sub;
+        
+        // 刷新规格按钮
+        const specContainer = document.getElementById('specButtons');
+        if (specContainer) {
+            specContainer.innerHTML = '';
+            p.specs.forEach((spec, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'spec-btn' + (idx === currentSpecIndex ? ' active' : '');
+                btn.textContent = spec.label;
+                btn.dataset.index = idx;
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    selectSpec(idx);
+                });
+                specContainer.appendChild(btn);
+            });
+        }
+        
+        // 刷新价格
+        updateSpecDisplay();
+        
+        // 刷新标签
+        const tagsContainer = document.getElementById('modalTags');
+        if (tagsContainer && p.tags) {
+            let tags = p.tags;
+            if (currentLang === 'en') {
+                const tagMap = {
+                    '天然椰油': 'Natural Coconut Oil',
+                    '润': 'Moisturizing',
+                    '清润不腻': 'Light & Non-greasy',
+                    '润养': 'Nourishing',
+                    '深层滋润': 'Deep Moisturizing',
+                    '锁水': 'Lock-in Moisture',
+                    '保湿': 'Hydrating',
+                    '柔嫩双手': 'Softens Hands',
+                    '持久滋润': 'Long-lasting Moisture',
+                    '清香': 'Light Fragrance',
+                    '温和洁净': 'Gentle Cleansing',
+                    '水润': 'Hydrating',
+                    '不紧绷': 'Non-tightening',
+                    '深度补水': 'Deep Hydration',
+                    '焕活': 'Revitalizing',
+                    '5片装': '5 Sheets',
+                    '清透': 'Light & Clear',
+                    '防晒': 'Sunscreen',
+                    '水感不油腻': 'Watery & Non-greasy',
+                    '舒缓修护': 'Soothing & Repairing',
+                    '随时补水': 'Anytime Hydration',
+                    '清爽': 'Refreshing',
+                    '滋润双唇': 'Moisturizes Lips',
+                    '自然光泽': 'Natural Shine',
+                    '天然': 'Natural',
+                    '热带风情': 'Tropical Vibe',
+                    '清新自然': 'Fresh & Natural',
+                    '持久': 'Long-lasting',
+                    '便携套装': 'Portable Set',
+                    '全面呵护': 'Full Care',
+                    '出行必备': 'Travel Essential'
+                };
+                tags = tags.map(t => tagMap[t] || t);
+            }
+            tagsContainer.innerHTML = tags.map(t => `<span class="tag-item">${t}</span>`).join('');
+        }
+        
+        // 刷新成分
+        const ingredientsContainer = document.getElementById('modalIngredients');
+        if (ingredientsContainer && p.ingredients) {
+            let ingredients = p.ingredients;
+            if (currentLang === 'en') {
+                const ingMap = {
+                    '椰子油': 'Coconut Oil',
+                    '甘油': 'Glycerin',
+                    '矿油': 'Mineral Oil',
+                    '丙二醇': 'Propylene Glycol',
+                    '月桂醇聚醚-7': 'Laureth-7',
+                    '乳木果油': 'Shea Butter',
+                    '维生素E': 'Vitamin E',
+                    '氨基酸表活': 'Amino Acid Surfactant',
+                    '玻尿酸': 'Hyaluronic Acid',
+                    '海藻糖': 'Trehalose',
+                    '物理防晒剂': 'Physical Sunscreen',
+                    '温泉矿物': 'Thermal Minerals',
+                    '蜂蜡': 'Beeswax',
+                    '椰子香调': 'Coconut Note',
+                    '柑橘': 'Citrus',
+                    '檀香': 'Sandalwood',
+                    '尿囊素': 'Allantoin'
+                };
+                ingredients = ingredients.map(i => ingMap[i] || i);
+            }
+            ingredientsContainer.innerHTML = ingredients.map(i => `<span class="ing-tag">${i}</span>`).join('');
+        }
+        
+        // 刷新详情描述
+        const detailContainer = document.getElementById('modalDetail');
+        if (detailContainer && p.detail) {
+            const detailMap = {
+                '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气': 'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance',
+                '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。': 'Infused with Hainan virgin coconut oil essence, deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.',
+                '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。': 'Coconut oil essence and natural plant extracts gently care for hands, improve dryness and roughness, long-lasting moisture without greasiness.',
+                '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。': 'Coconut oil essence gently cleanses facial impurities, leaving skin hydrated and non-tightening, suitable for all skin types.',
+                '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。': 'Coconut oil and hyaluronic acid double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.',
+                '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。': 'Combines coconut oil essence with sunscreen factors, light and watery non-greasy, effectively protects against UVA/UVB.',
+                '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。': 'Coconut oil essence combined with thermal minerals soothes and repairs skin, anytime hydration, refreshing non-sticky.',
+                '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。': 'Natural coconut oil moisturizes lips, improves chapped and peeling lips, gives lips a natural healthy shine.',
+                '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。': 'Inspired by Hainan coconut fragrance, blending tropical florals and woody notes, creating a fresh and natural island vibe.',
+                '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。': 'Selected coconut skincare travel set, one pack for travel, full care for your skin on the go.'
+            };
+            if (currentLang === 'en') {
+                detailContainer.textContent = detailMap[p.detail] || p.detail;
+            } else {
+                // 恢复中文
+                const reverseMap = {
+                    'Coconut oil essence nourishes · Silky cream texture · Dry skin care · Island fresh fragrance': '椰油精粹滋养 · 细腻膏肤感 · 干燥部位护理 · 海岛清新香气',
+                    'Infused with Hainan virgin coconut oil essence, deeply moisturizes dry skin, locks in moisture, leaving skin soft and smooth.': '蕴含海南初榨椰油精华，深层滋润干燥肌肤，锁水保湿，令肌肤柔嫩光滑。',
+                    'Coconut oil essence and natural plant extracts gently care for hands, improve dryness and roughness, long-lasting moisture without greasiness.': '椰子油精华与天然植物萃取，温和呵护双手，改善干燥粗糙，持久滋润不油腻。',
+                    'Coconut oil essence gently cleanses facial impurities, leaving skin hydrated and non-tightening.': '椰油精华温和洁净面部污垢，洗后水润不紧绷，适合各种肤质。',
+                    'Double moisturizing, deep hydration, revitalizes skin glow, leaving skin plump and radiant.': '椰子油与玻尿酸双重保湿，深度补水，焕活肌肤光泽，让肌肤水润饱满。',
+                    'Light and watery non-greasy, effectively protects against UVA/UVB.': '椰油精华与防晒因子结合，清透水感不油腻，有效抵御UVA/UVB。',
+                    'Soothes and repairs skin, anytime hydration, refreshing non-sticky.': '椰油精粹与温泉矿物结合，舒缓修护肌肤，随时补水，清爽不黏腻。',
+                    'Moisturizes lips, improves chapped lips, gives lips a natural healthy shine.': '天然椰子油滋润双唇，改善干裂脱皮，赋予双唇自然健康光泽。',
+                    'Inspired by coconut fragrance, blending tropical florals and woody notes, fresh and natural.': '以海南椰香为灵感，融合热带花卉与木质调，打造清新自然的海岛气息。',
+                    'Selected coconut skincare travel set, full care for your skin on the go.': '精选椰油护肤全系产品旅行装，一包出行，全面呵护旅途肌肤。'
+                };
+                detailContainer.textContent = reverseMap[detailContainer.textContent] || p.detail;
+            }
+        }
+        
+        // 刷新购买按钮
+        const buyBtn = document.getElementById('modalBuyBtn');
+        if (buyBtn) {
+            buyBtn.textContent = currentLang === 'en' ? 'Buy Now' : '立即购买';
+        }
+        
+        // 刷新规格标签
+        const specLabel = document.querySelector('.modal-spec-selector .spec-label');
+        if (specLabel) {
+            specLabel.textContent = currentLang === 'en' ? 'Size: ' : '规格：';
+        }
+        
+        // 刷新产品详情标题
+        const detailTitles = document.querySelectorAll('.modal-detail-title');
+        if (detailTitles.length >= 1) {
+            detailTitles[0].textContent = currentLang === 'en' ? 'Product Details' : '产品详情';
+        }
+        if (detailTitles.length >= 2) {
+            detailTitles[1].textContent = currentLang === 'en' ? 'Key Ingredients' : '核心成分';
+        }
+    }
+}
+// ===== 更新肤质测试版块 =====
+// 重新渲染问题（保留已选状态）
+renderSkinTestQuestions();
+checkSkinTestReady();
+
+// 更新“查看推荐”按钮文字
+const skinTestBtn = document.getElementById('skinTestBtn');
+if (skinTestBtn) {
+    skinTestBtn.textContent = t('skintest.viewBtn');
+}
+
+// 如果之前有推荐结果且结果显示区域可见，则重新渲染推荐卡片
+const resultsSection = document.getElementById('skinTestResults');
+if (resultsSection && resultsSection.style.display !== 'none' && currentRecommendedProducts) {
+    renderRecommendations(currentRecommendedProducts);
+    // 更新结果标题
+    const resultsTitle = document.querySelector('.skin-test-results .results-title');
+    if (resultsTitle) {
+        resultsTitle.textContent = t('skintest.resultsTitle');
+    }
+}
+// ===== 更新 AI 客服文字 =====
+const chatTitle = document.querySelector('.chat-title');
+if (chatTitle) chatTitle.textContent = t('chat.title');
+const chatSubtitle = document.querySelector('.chat-subtitle');
+if (chatSubtitle) chatSubtitle.textContent = t('chat.subtitle');
+
+const chatPlaceholder = document.getElementById('chatInput');
+if (chatPlaceholder) chatPlaceholder.placeholder = t('chat.placeholder');
+
+const sendBtn = document.querySelector('.chat-send-btn');
+if (sendBtn) sendBtn.textContent = t('chat.send');
+
+// 更新快捷问题按钮文字
+const quickBtns = document.querySelectorAll('.quick-q-btn');
+if (quickBtns.length >= 3) {
+    quickBtns[0].textContent = t('chat.quick1');
+    quickBtns[1].textContent = t('chat.quick2');
+    quickBtns[2].textContent = t('chat.quick3');
+}
+
+// 如果聊天窗口为空，可能需要重新显示欢迎消息？可保留现有消息。
+}
+
+    </script>
+<!-- ===== AI 智能客服 ===== -->
+<!-- 悬浮按钮 -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+    💬
+    <span class="chat-fab-badge" id="chatFabBadge" style="display:none;">1</span>
+</button>
+
+<!-- 聊天窗口 -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <span class="chat-avatar">🤖</span>
+            <div>
+                <div class="chat-title">AI 客服小椰</div>
+                <div class="chat-subtitle">7×24小时在线</div>
+            </div>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+
+    <!-- 快捷问题按钮 -->
+    <div class="chat-quick-questions" id="chatQuickQuestions">
+        <button class="quick-q-btn" data-type="product">🛍️ 产品咨询</button>
+        <button class="quick-q-btn" data-type="shipping">🚚 物流配送</button>
+        <button class="quick-q-btn" data-type="support">🔧 售后服务</button>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="chat-messages" id="chatMessages">
+        <!-- 初始欢迎消息由 JS 生成 -->
+    </div>
+
+    <!-- 输入区域 -->
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="输入问题..." autocomplete="off" />
+        <button class="chat-send-btn" onclick="sendChatMessage()">发送</button>
+    </div>
+</div>
+</body>
+</html>
